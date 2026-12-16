@@ -1,0 +1,15 @@
+{
+  "bkt": {
+    "p_init": 0.3,
+    "p_learn": 0.15,
+    "p_slip": 0.1,
+    "p_guess": 0.2
+  },
+  "mastery_threshold": 0.95,
+  "help_policy": {
+    "high_mastery": 0.6,
+    "low_mastery": 0.2
+  },
+  "hint_backend": "template",
+  "claude_model": "claude-opus-5-5"
+}

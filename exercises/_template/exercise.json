@@ -1,0 +1,29 @@
+{
+  "title": "题目标题",
+  "description": "Exercise text shown to the student (in English).",
+  "function": "my_function",
+  "kcs": [
+    "KC1"
+  ],
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        1,
+        2
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "note": "边界，可选",
+      "kcs": [
+        "KC1"
+      ]
+    }
+  ]
+}

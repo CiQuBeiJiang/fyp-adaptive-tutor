@@ -1,0 +1,37 @@
+{
+  "title": "数位之和",
+  "description": "Write a function digit_sum(n) that uses a while loop to return the sum of the digits of a non-negative integer n, e.g. digit_sum(123) returns 6.",
+  "function": "digit_sum",
+  "kcs": [
+    "KC4",
+    "KC1"
+  ],
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        123
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 0,
+      "note": "边界"
+    },
+    {
+      "args": [
+        9
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        1005
+      ],
+      "expected": 6
+    }
+  ]
+}

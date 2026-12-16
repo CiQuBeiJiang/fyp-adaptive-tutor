@@ -1,0 +1,99 @@
+# FYP 自适应辅导系统（骨架版）
+
+> Adaptive LLM tutor for introductory Python (University of Reading final year project). Docs below are in Chinese.
+
+整套流程都能跑了，题库可以随时换。只用 Python 自带的库。
+
+```
+学生代码 → 判题器 → 知识点证据 → BKT 更新掌握度 → 规则选帮助等级
+        → 生成提示（默认离线模板 / 可选 Claude）→ 防泄露检查 → 选下一题 → 保存学生状态
+```
+
+## 怎么跑
+
+```bash
+cd ~/Documents/主文件夹/2026项目/FYP/tutor
+
+python3 demo.py                              # 演示：虚拟学生跟着系统做 4 道题，每一步都打印出来
+python3 tutor.py next   alice                # 给学生 alice 推荐下一道题
+python3 tutor.py submit alice sum_to 答案.py  # alice 交代码，看判题结果、掌握度变化、提示、下一题
+python3 tutor.py status alice                # 看 alice 各知识点的掌握度
+python3 tutor.py reset  alice                # 清空 alice
+
+python3 run_examples.py                      # 只测判题器：所有示例代码判一遍
+python3 grade.py sum_to 答案.py               # 只判题，不更新学生
+```
+
+每个学生的状态和每次提交的完整记录存在 `students/<名字>.json`，以后做评估直接读这个文件。
+
+## 文件对应系统的哪一块
+
+| 文件 | 作用 | 方法论里对应 |
+|---|---|---|
+| `grader.py` `harness.py` | 判题：子进程跑测试，超时保护，输出错误类型和知识点证据 | RQ1：代码运行证据 |
+| `bkt.py` | BKT 更新掌握度（参数在 `config.json`） | 学习者模型 |
+| `policy.py` | 选帮助等级：retry / concept / partial_code | RQ2：规则表 |
+| `hints.py` | 生成提示：`TemplateHints`（默认）或 `ClaudeHints` | 提示生成 |
+| `guardrail.py` | 检查提示有没有泄露标准答案，泄露就换成安全的模板提示 | 防泄露 |
+| `selector.py` | 选下一题 | 自适应选题 |
+| `tutor.py` | 把上面串起来 + 命令行 | 系统架构图 |
+| `store.py` | 存学生状态 | |
+| `simulate.py` `evaluate.py` | 模拟学生、对照实验、评估指标 | RQ3：离线评估 |
+| `replay.py` | 真实数据重放 | 可选：真实数据评估 |
+
+## 几条规则（都可以改，改完写进方法论）
+
+**帮助等级**（`policy.py`）：本题第 1 次错给 retry，第 2 次给 concept，第 3 次起给 partial_code；
+出错知识点掌握度 ≥ 0.6 降一级（多半是失误），< 0.2 升一级（确实不会）；语法错误固定 retry。
+
+**选下一题**（`selector.py`）：当前题没过就继续做；过了就在没做过的题里，
+选"未掌握知识点最少"的那道（一次只加一个难点），一样多就选掌握度更低的。掌握线 0.95。
+
+**防泄露**（`guardrail.py`）：提示里出现完整函数定义，或者标准答案里的某一行原样出现（忽略空格），就判为泄露。
+
+## 模拟学生和评估（不需要真人）
+
+```bash
+python3 simulate.py                  # 每种水平(新手/中等/较好)各 20 个模拟学生 × 3 个对照组，几秒跑完
+python3 simulate.py --students 50 --seed 1
+python3 evaluate.py results/<时间>/log.jsonl     # 重新算指标（simulate 跑完会自动算）
+python3 replay.py   results/<时间>/submissions.jsonl   # 真实数据接口，先用模拟数据试
+```
+
+- **模拟学生**（`simulate.py`）：每个学生有系统看不到的"真实掌握情况"，按假设的规则答题、看提示后学习，
+  看到 partial_code 还可能直接照抄（模拟过度依赖）。所有假设参数都在文件顶部 `SIM` 里，报告里要写明。
+- **对照组**：`full`（完整系统）、`no_learner_model`（不用 BKT，只按错几次升级、固定顺序选题）、`no_guardrail`（不做防泄露）。
+  同一个学生在三组里用同一个随机种子，保证可比。
+- **指标**（`evaluate.py` 顶部有完整说明）：学习效果（最终掌握比例、提升）、BKT 估计误差（对比"答对比例"这种朴素估计）、
+  帮助等级合适率 / 过度帮助 / 帮助不足、泄露率（防泄露前 / 后）。结果存成 `summary.md` 和 `summary.csv`。
+- **泄露率**：默认用 `mock_llm`（一个假 LLM，20% 的概率把答案的一行塞进提示），只是用来验证防泄露检查和指标能用，
+  不是真实 LLM 的泄露率。有经费后用 `--backend claude` 跑真实的。
+- **真实数据**（`replay.py`）：按时间顺序重放真实提交，看 BKT 预测"下次能不能交对"的 AUC / RMSE，对比"整体通过率"基线。
+  支持两种格式：带代码的（用本系统判题器重新跑），或者带测试结果 + KC 标注的（给 ProgFeed 这类数据集用，不用跑代码）。
+
+现在题库只有 6 道占位题，所以模拟里大部分学生做完题时 BKT 还没到 0.95 的掌握线，指标数值没有参考意义；
+换成你自己的 15–20 道题再跑，才是要写进报告的结果。
+
+## 以后接 Claude（有经费以后）
+
+```bash
+pip3 install anthropic
+ant auth login            # 或者 export ANTHROPIC_API_KEY=你的key
+TUTOR_HINTS=claude python3 tutor.py submit alice sum_to 答案.py
+```
+
+也可以把 `config.json` 里的 `"hint_backend"` 改成 `"claude"`。没装包、没登录或者调用失败时，会自动退回模板提示，不会崩。
+Claude 生成的提示一样要过防泄露检查。
+
+## 怎么加自己的题
+
+1. 复制 `exercises/_template`，文件夹改成题目名
+2. 改 `exercise.json`：`description`（给学生看的英文题目）、`function`、`kcs`、`tests`（`args` + `expected`，列表参数要再包一层 `[[1, 2]]`）
+3. 写 `solution.py`（判题自检用，partial_code 骨架和防泄露检查也用它）
+4. 在 `buggy/` 里放错误代码，第一行写 `# 预期: wrong_answer  说明`
+5. 跑 `python3 run_examples.py`，全部 OK 就加好了；可选 `"order": 1` 控制推荐顺序
+
+## 注意
+
+- 判题器是轻量沙箱（独立子进程 + 每个测试 1 秒超时 + CPU/内存限制），不防恶意代码。
+- 提示是给学生看的，所以是英文；这份说明是中文。
