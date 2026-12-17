@@ -91,7 +91,7 @@ def main():
     try:
         with redirect_stdout(out):
             run_with_limit(limit, exec, code, ns)
-    except Timeout:
+    except (Timeout, MemoryError):
         emit({"stage": "load_timeout"})
         return
     except BaseException as e:
@@ -123,6 +123,10 @@ def main():
                 r["outcome"] = "wrong_answer"
         except Timeout:
             r["outcome"] = "timeout"
+        except MemoryError:
+            # 内存用光，多半是死循环里不停 append：和超时同一类
+            r["outcome"] = "timeout"
+            r["reason"] = "memory_limit"
         except BaseException as e:
             r["outcome"] = "runtime_error"
             r["error"] = error_info(e)
