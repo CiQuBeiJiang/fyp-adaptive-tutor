@@ -1,0 +1,56 @@
+{
+  "title": "过滤正数",
+  "description": "Write a function positives(nums) that returns a new list containing only the positive numbers (greater than 0) in nums, in their original order.",
+  "function": "positives",
+  "kcs": [
+    "KC5",
+    "KC2",
+    "KC3"
+  ],
+  "order": 15,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        [
+          -1,
+          2
+        ]
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": [],
+      "note": "空列表"
+    },
+    {
+      "args": [
+        [
+          0,
+          3,
+          -4,
+          5
+        ]
+      ],
+      "expected": [
+        3,
+        5
+      ],
+      "note": "0 不算正数"
+    },
+    {
+      "args": [
+        [
+          -1,
+          -2
+        ]
+      ],
+      "expected": []
+    }
+  ]
+}

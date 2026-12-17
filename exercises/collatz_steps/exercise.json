@@ -1,0 +1,39 @@
+{
+  "title": "Collatz 步数",
+  "description": "Write a function collatz_steps(n) that uses a while loop to count how many steps it takes to reach 1 from a positive integer n. Each step: if n is even, n becomes n // 2; otherwise n becomes 3 * n + 1. collatz_steps(1) is 0.",
+  "function": "collatz_steps",
+  "kcs": [
+    "KC4",
+    "KC2",
+    "KC1"
+  ],
+  "order": 19,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        1
+      ],
+      "expected": 0,
+      "note": "边界"
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        6
+      ],
+      "expected": 8
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": 16
+    }
+  ]
+}

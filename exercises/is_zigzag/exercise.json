@@ -1,0 +1,76 @@
+{
+  "title": "判断锯齿列表",
+  "description": "Write a function is_zigzag(nums) that returns True if every element except the first and last is either strictly greater than both neighbours or strictly smaller than both neighbours. Lists with fewer than 3 elements return True.",
+  "function": "is_zigzag",
+  "kcs": [
+    "KC3",
+    "KC5",
+    "KC2"
+  ],
+  "order": 16,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          2,
+          4
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": true,
+      "note": "边界"
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": true,
+      "note": "空列表"
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": false,
+      "note": "相等"
+    },
+    {
+      "args": [
+        [
+          2,
+          1,
+          3,
+          0,
+          5
+        ]
+      ],
+      "expected": true
+    }
+  ],
+  "source": "Adapted from ProgFeed lab05 is_zigzag (CC BY 4.0)"
+}

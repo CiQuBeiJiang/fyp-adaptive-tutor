@@ -1,0 +1,45 @@
+{
+  "title": "倒数列表",
+  "description": "Write a function count_down(n) that uses a while loop to return the list [n, n-1, ..., 1]. Return [] when n is 0 or less.",
+  "function": "count_down",
+  "kcs": [
+    "KC4",
+    "KC5"
+  ],
+  "order": 17,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        3
+      ],
+      "expected": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": [],
+      "note": "边界"
+    },
+    {
+      "args": [
+        -2
+      ],
+      "expected": [],
+      "note": "负数"
+    }
+  ]
+}

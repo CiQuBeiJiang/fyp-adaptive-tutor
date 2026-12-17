@@ -1,0 +1,46 @@
+{
+  "title": "判断闰年",
+  "description": "Write a function is_leap_year(year) that returns True if year is a leap year: divisible by 4, except years divisible by 100, unless they are also divisible by 400.",
+  "function": "is_leap_year",
+  "kcs": [
+    "KC1",
+    "KC2"
+  ],
+  "order": 5,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        2024
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        2023
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        1900
+      ],
+      "expected": false,
+      "note": "整百"
+    },
+    {
+      "args": [
+        2000
+      ],
+      "expected": true,
+      "note": "整四百"
+    },
+    {
+      "args": [
+        2100
+      ],
+      "expected": false
+    }
+  ],
+  "source": "Adapted from ProgFeed pre-lab05 is_leap_year (CC BY 4.0)"
+}

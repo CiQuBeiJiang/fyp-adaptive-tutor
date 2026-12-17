@@ -1,0 +1,70 @@
+{
+  "title": "三个数的最大值",
+  "description": "Write a function max_of_three(a, b, c) that returns the largest of the three numbers, without using max().",
+  "function": "max_of_three",
+  "kcs": [
+    "KC2"
+  ],
+  "order": 3,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        1,
+        5,
+        3
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        9,
+        2,
+        4
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        1,
+        2,
+        8
+      ],
+      "expected": 8
+    },
+    {
+      "args": [
+        5,
+        1,
+        9
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        5,
+        5,
+        1
+      ],
+      "expected": 5,
+      "note": "相等"
+    },
+    {
+      "args": [
+        3,
+        7,
+        7
+      ],
+      "expected": 7,
+      "note": "相等"
+    },
+    {
+      "args": [
+        -1,
+        -5,
+        -3
+      ],
+      "expected": -1
+    }
+  ]
+}

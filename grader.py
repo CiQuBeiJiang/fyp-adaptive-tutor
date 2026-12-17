@@ -81,6 +81,9 @@ def run_submission(spec, submission_path):
     for line in reversed(p.stdout.splitlines()):
         if line.startswith(MARK):
             return json.loads(line[len(MARK):])
+    if "MemoryError" in p.stderr:
+        # 内存用光（多半是死循环里不停 append），和死循环同一类，按超时处理
+        return {"stage": "timeout", "reason": "memory_limit"}
     return {"stage": "crashed", "stderr": p.stderr[-500:]}
 
 
@@ -109,12 +112,17 @@ def _keep(kcs, exercise_kcs):
     return kept or set(exercise_kcs)
 
 
-def blame_test(test, spec, src):
+def blame_test(test, spec, src, all_tests=()):
     """一个失败的测试应该算到哪些 KC 上。规则来自《知识点与题目清单》第四节。"""
     ex_kcs = spec["kcs"]
     outcome = test["outcome"]
     if outcome == "returned_none":
-        return {"KC7"}                                   # 缺少 return
+        # 所有测试都返回 None -> 真的缺 return（KC7）；
+        # 有的测试有返回值 -> 函数有 return，只是某个分支漏了，算本题的知识点
+        if any(t["outcome"] != "returned_none" and t.get("got") not in (None, "None")
+               for t in all_tests):
+            return set(spec["tests"][test["index"]].get("kcs", ex_kcs))
+        return {"KC7"}
     if outcome == "wrong_answer":
         return set(spec["tests"][test["index"]].get("kcs", ex_kcs))  # 可以在测试里单独指定
     if outcome == "timeout":                             # 多半是循环停不下来
@@ -149,7 +157,7 @@ def kc_evidence(status, tests, spec, src):
     blamed = set()
     for t in tests:
         if t["outcome"] != "passed":
-            blamed |= blame_test(t, spec, src)
+            blamed |= blame_test(t, spec, src, tests)
     return {k: 0 for k in sorted(blamed)}
 
 

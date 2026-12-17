@@ -1,0 +1,40 @@
+{
+  "title": "单词计数",
+  "description": "Write a function word_count(s) that returns the number of words in the string s. Words are separated by one or more spaces.",
+  "function": "word_count",
+  "kcs": [
+    "KC6",
+    "KC5"
+  ],
+  "order": 23,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        "a b c"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "a b  c"
+      ],
+      "expected": 3,
+      "note": "多个空格"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": 0,
+      "note": "空字符串"
+    },
+    {
+      "args": [
+        "  hello  "
+      ],
+      "expected": 1,
+      "note": "首尾空格"
+    }
+  ]
+}

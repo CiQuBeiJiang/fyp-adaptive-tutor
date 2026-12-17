@@ -1,0 +1,39 @@
+{
+  "title": "判断奇偶",
+  "description": "Write a function is_even(n) that returns True if the integer n is even and False otherwise.",
+  "function": "is_even",
+  "kcs": [
+    "KC1",
+    "KC2"
+  ],
+  "order": 2,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        4
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": true,
+      "note": "边界"
+    },
+    {
+      "args": [
+        -3
+      ],
+      "expected": false,
+      "note": "负数"
+    }
+  ]
+}

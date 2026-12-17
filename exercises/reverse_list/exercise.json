@@ -1,0 +1,60 @@
+{
+  "title": "反转列表",
+  "description": "Write a function reverse_list(nums) that returns a new list with the elements of nums in reverse order. Do not use reversed() or [::-1].",
+  "function": "reverse_list",
+  "kcs": [
+    "KC5",
+    "KC3"
+  ],
+  "order": 14,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": [],
+      "note": "空列表"
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "expected": [
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          2,
+          5
+        ]
+      ],
+      "expected": [
+        5,
+        2,
+        2,
+        1
+      ]
+    }
+  ]
+}

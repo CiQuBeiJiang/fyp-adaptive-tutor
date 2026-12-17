@@ -1,0 +1,38 @@
+{
+  "title": "第一个超过 n 的 2 的幂",
+  "description": "Write a function first_power_over(n) that uses a while loop to return the smallest power of 2 (1, 2, 4, 8, ...) that is strictly greater than n.",
+  "function": "first_power_over",
+  "kcs": [
+    "KC4",
+    "KC1"
+  ],
+  "order": 18,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        5
+      ],
+      "expected": 8
+    },
+    {
+      "args": [
+        8
+      ],
+      "expected": 16,
+      "note": "边界：恰好是 2 的幂"
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        100
+      ],
+      "expected": 128
+    }
+  ]
+}

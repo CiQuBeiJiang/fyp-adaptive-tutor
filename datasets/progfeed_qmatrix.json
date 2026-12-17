@@ -1,0 +1,21 @@
+{
+  "_note": "ProgFeed 函数 -> 本项目知识点（Q-matrix）。人工标注，依据各题 autograders/*_desc.txt。只收入门范围的题：字典(lab07, pre-lab07/08)、文件(lab09)、类(lab10)、递归(lab11)、整文件题(lab00/01, pre-lab01/02) 没有收。KC7 没标，因为 ProgFeed 只给测试结果，看不出是不是缺 return。",
+  "lab02/add_task":                  ["KC5"],
+  "lab02/delete_task":               ["KC5", "KC6"],
+  "lab02/move_task":                 ["KC5"],
+  "lab03/is_edge_sorted":            ["KC2"],
+  "lab03/classify_by_edges":         ["KC2"],
+  "lab03/classify_by_angles":        ["KC2", "KC1"],
+  "pre-lab03/classify_by_length":    ["KC2", "KC5"],
+  "pre-lab03/combine_lists":         ["KC5"],
+  "lab05/count_strings":             ["KC3", "KC5", "KC6", "KC2"],
+  "lab05/is_prime":                  ["KC3", "KC2", "KC1"],
+  "lab05/is_zigzag":                 ["KC3", "KC5", "KC2"],
+  "pre-lab05/is_leap_year":          ["KC1", "KC2"],
+  "pre-lab05/list_leap_years":       ["KC3", "KC5", "KC2"],
+  "pre-lab05/filter_positive":       ["KC3", "KC5", "KC2"],
+  "lab06/average_scores":            ["KC3", "KC5", "KC1"],
+  "lab06/get_names":                 ["KC3", "KC5", "KC6"],
+  "pre-lab06/longest_zigzag_from_start":       ["KC3", "KC5", "KC2"],
+  "pre-lab06/zigzag_lengths_from_all_starts":  ["KC3", "KC5", "KC2"]
+}

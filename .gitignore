@@ -2,3 +2,6 @@ __pycache__/
 students/
 results/
 .DS_Store
+datasets/*.jsonl
+datasets/*.bkt_fit.json
+progfeed/

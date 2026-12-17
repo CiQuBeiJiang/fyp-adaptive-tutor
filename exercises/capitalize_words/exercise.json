@@ -1,0 +1,40 @@
+{
+  "title": "首字母大写",
+  "description": "Write a function capitalize_words(s) that returns a new string where the first letter of every word in s is upper case and the rest are lower case. Words are separated by single spaces.",
+  "function": "capitalize_words",
+  "kcs": [
+    "KC6",
+    "KC5",
+    "KC3"
+  ],
+  "order": 24,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        "hi there"
+      ],
+      "expected": "Hi There"
+    },
+    {
+      "args": [
+        "python"
+      ],
+      "expected": "Python"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": "",
+      "note": "空字符串"
+    },
+    {
+      "args": [
+        "hELLO wORLD"
+      ],
+      "expected": "Hello World",
+      "note": "其余字母要小写"
+    }
+  ]
+}

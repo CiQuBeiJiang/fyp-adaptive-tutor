@@ -1,0 +1,54 @@
+{
+  "title": "按边长分类三角形",
+  "description": "Write a function classify_triangle(a, b, c) for three positive side lengths. Return \"equilateral\" if all three sides are equal, \"isosceles\" if exactly two are equal, and \"scalene\" otherwise.",
+  "function": "classify_triangle",
+  "kcs": [
+    "KC2"
+  ],
+  "order": 6,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        3,
+        3,
+        3
+      ],
+      "expected": "equilateral"
+    },
+    {
+      "args": [
+        3,
+        3,
+        5
+      ],
+      "expected": "isosceles"
+    },
+    {
+      "args": [
+        5,
+        3,
+        3
+      ],
+      "expected": "isosceles",
+      "note": "相等的边不相邻"
+    },
+    {
+      "args": [
+        3,
+        5,
+        3
+      ],
+      "expected": "isosceles"
+    },
+    {
+      "args": [
+        3,
+        4,
+        5
+      ],
+      "expected": "scalene"
+    }
+  ],
+  "source": "Adapted from ProgFeed lab03 classify_by_edges (CC BY 4.0)"
+}

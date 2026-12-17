@@ -2,7 +2,9 @@
 
 > Adaptive LLM tutor for introductory Python (University of Reading final year project). Docs below are in Chinese.
 
-整套流程都能跑了，题库可以随时换。只用 Python 自带的库。
+整套流程都能跑了。题库 24 道（`exercises/`），可以随时增删。只用 Python 自带的库。
+
+最新结果见 [`docs/first_results_2026-12-17.md`](docs/first_results_2026-12-17.md)。
 
 ```
 学生代码 → 判题器 → 知识点证据 → BKT 更新掌握度 → 规则选帮助等级
@@ -71,8 +73,15 @@ python3 replay.py   results/<时间>/submissions.jsonl   # 真实数据接口，
 - **真实数据**（`replay.py`）：按时间顺序重放真实提交，看 BKT 预测"下次能不能交对"的 AUC / RMSE，对比"整体通过率"基线。
   支持两种格式：带代码的（用本系统判题器重新跑），或者带测试结果 + KC 标注的（给 ProgFeed 这类数据集用，不用跑代码）。
 
-现在题库只有 6 道占位题，所以模拟里大部分学生做完题时 BKT 还没到 0.95 的掌握线，指标数值没有参考意义；
-换成你自己的 15–20 道题再跑，才是要写进报告的结果。
+## 真实数据：ProgFeed
+
+```bash
+git clone --depth 1 https://github.com/umass-ml4ed/progFeed-dataset-public progfeed   # 数据不放进本仓库
+python3 datasets/progfeed_to_jsonl.py progfeed/all_submissions_consolidated.csv datasets/progfeed.jsonl
+python3 replay.py datasets/progfeed.jsonl --fit       # 拟合 BKT 参数，并和简单基线比较
+```
+
+ProgFeed 题目到知识点的对应（Q-matrix）在 `datasets/progfeed_qmatrix.json`，是人工标的，可以改。
 
 ## 以后接 Claude（有经费以后）
 

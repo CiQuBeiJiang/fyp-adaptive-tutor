@@ -1,0 +1,48 @@
+{
+  "title": "判断回文",
+  "description": "Write a function is_palindrome(s) that returns True if the string s reads the same forwards and backwards, ignoring upper/lower case.",
+  "function": "is_palindrome",
+  "kcs": [
+    "KC6",
+    "KC2"
+  ],
+  "order": 22,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        "level"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "Racecar"
+      ],
+      "expected": true,
+      "note": "大小写",
+      "kcs": [
+        "KC6"
+      ]
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": true,
+      "note": "空字符串"
+    },
+    {
+      "args": [
+        "ab"
+      ],
+      "expected": false
+    }
+  ]
+}

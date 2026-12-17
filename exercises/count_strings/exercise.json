@@ -1,0 +1,56 @@
+{
+  "title": "统计长字符串个数",
+  "description": "Write a function count_strings(words, n) that uses a for loop to return how many strings in the list words have at least n characters.",
+  "function": "count_strings",
+  "kcs": [
+    "KC3",
+    "KC5",
+    "KC6",
+    "KC2"
+  ],
+  "order": 13,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        [
+          "hi",
+          "hello",
+          "hey"
+        ],
+        3
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [],
+        2
+      ],
+      "expected": 0,
+      "note": "空列表"
+    },
+    {
+      "args": [
+        [
+          "abc",
+          "abcd"
+        ],
+        4
+      ],
+      "expected": 1,
+      "note": "边界"
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b"
+        ],
+        5
+      ],
+      "expected": 0
+    }
+  ],
+  "source": "Adapted from ProgFeed lab05 count_strings (CC BY 4.0)"
+}

@@ -1,0 +1,55 @@
+{
+  "title": "二分猜数次数",
+  "description": "Write a function guess_steps(target, low, high) that simulates guessing a number between low and high (inclusive). Each guess is (low + high) // 2; if the guess is too small, low becomes guess + 1, if too big, high becomes guess - 1. Use a while loop and return the number of guesses needed, counting the correct guess.",
+  "function": "guess_steps",
+  "kcs": [
+    "KC4",
+    "KC2"
+  ],
+  "order": 20,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        7,
+        1,
+        10
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        5,
+        1,
+        10
+      ],
+      "expected": 1,
+      "note": "第一次就猜中"
+    },
+    {
+      "args": [
+        1,
+        1,
+        10
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        10,
+        1,
+        10
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        3,
+        3,
+        3
+      ],
+      "expected": 1,
+      "note": "边界"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "title": "判断质数",
+  "description": "Write a function is_prime(n) that returns True if n is a prime number (an integer larger than 1 whose only divisors are 1 and itself), and False otherwise. Use a for loop.",
+  "function": "is_prime",
+  "kcs": [
+    "KC3",
+    "KC2",
+    "KC1"
+  ],
+  "order": 10,
+  "timeout_seconds": 1,
+  "tests": [
+    {
+      "args": [
+        2
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        17
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        12
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": false,
+      "note": "边界"
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": false,
+      "note": "边界"
+    },
+    {
+      "args": [
+        25
+      ],
+      "expected": false,
+      "note": "平方数"
+    },
+    {
+      "args": [
+        97
+      ],
+      "expected": true
+    }
+  ],
+  "source": "Adapted from ProgFeed lab05 is_prime (CC BY 4.0)"
+}
