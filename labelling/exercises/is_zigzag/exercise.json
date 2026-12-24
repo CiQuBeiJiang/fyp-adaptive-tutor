@@ -1,0 +1,123 @@
+{
+ "id": "is_zigzag",
+ "title": "判断锯齿列表",
+ "zh": "写 is_zigzag(nums)：除了第一个和最后一个，每个数都要比左右两个邻居都大、或者都小（严格），满足返回 True，否则 False。不到 3 个数的列表返回 True。原题要求用 for 循环。",
+ "kcs": [
+  "KC3",
+  "KC5",
+  "KC2"
+ ],
+ "function": "is_zigzag",
+ "student_function": "is_zigzag",
+ "wrapper": "",
+ "tuples": false,
+ "timeout_seconds": 1,
+ "tests": [
+  {
+   "args": [
+    []
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     5
+    ]
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     1,
+     2
+    ]
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     1,
+     3,
+     2
+    ]
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     3,
+     1,
+     4,
+     4,
+     5
+    ]
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     1,
+     3,
+     2,
+     4,
+     3
+    ]
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     10,
+     5,
+     10,
+     5,
+     10
+    ]
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4
+    ]
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     4,
+     3,
+     2,
+     1
+    ]
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     1,
+     4,
+     2,
+     6,
+     3,
+     7
+    ]
+   ],
+   "expected": true
+  }
+ ],
+ "progfeed": "lab05/is_zigzag",
+ "source": "ProgFeed lab05/is_zigzag (CC BY 4.0)"
+}

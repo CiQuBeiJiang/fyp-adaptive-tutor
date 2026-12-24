@@ -1,0 +1,74 @@
+{
+ "id": "move_task",
+ "title": "待办清单：移动任务",
+ "zh": "写 move_task(to_do_list, from_index, to_index)：把 from_index 位置的任务移到 to_index，其他任务顺序不变，然后返回字符串，格式必须一字不差（结尾没有句号）：Task 'T' successfully moved to index J（T 是任务内容，两边有单引号；J 是新位置）",
+ "kcs": [
+  "KC5",
+  "KC6"
+ ],
+ "function": "_check",
+ "student_function": "move_task",
+ "wrapper": "\ndef _expected_list(before, i, j):\n    before.insert(j, before.pop(i))\n    return before\n\ndef _check(tasks, *args):\n    before = list(tasks)\n    r = move_task(tasks, *args)\n    want = _expected_list(before, *args)\n    if r is None or tasks == want:\n        return r\n    return {\"returned\": r, \"list_after\": tasks}\n",
+ "tuples": false,
+ "timeout_seconds": 1,
+ "tests": [
+  {
+   "args": [
+    [
+     "Homework",
+     "Buy groceries",
+     "1234567890",
+     "task_with_underscores",
+     "MixedCASEtask"
+    ],
+    0,
+    4
+   ],
+   "expected": "Task 'Homework' successfully moved to index 4"
+  },
+  {
+   "args": [
+    [
+     "Homework",
+     "Buy groceries",
+     "1234567890",
+     "task_with_underscores",
+     "MixedCASEtask"
+    ],
+    2,
+    0
+   ],
+   "expected": "Task '1234567890' successfully moved to index 0"
+  },
+  {
+   "args": [
+    [
+     "Homework",
+     "Buy groceries",
+     "1234567890",
+     "task_with_underscores",
+     "MixedCASEtask"
+    ],
+    1,
+    1
+   ],
+   "expected": "Task 'Buy groceries' successfully moved to index 1"
+  },
+  {
+   "args": [
+    [
+     "Homework",
+     "Buy groceries",
+     "1234567890",
+     "task_with_underscores",
+     "MixedCASEtask"
+    ],
+    3,
+    1
+   ],
+   "expected": "Task 'task_with_underscores' successfully moved to index 1"
+  }
+ ],
+ "progfeed": "lab02/move_task",
+ "source": "ProgFeed lab02/move_task (CC BY 4.0)"
+}

@@ -1,0 +1,196 @@
+{
+ "id": "average_scores",
+ "title": "带迟交扣分的平均分",
+ "zh": "写 average_scores(data)：data 里每个小列表是一个学生的作业，每份作业是 (分数, 迟交天数)。迟交 0/1/2/3 天分别得 100%/90%/75%/50%，4 天及以上 0 分。返回一个列表，里面是每个学生扣分后的平均分。不要 print。",
+ "kcs": [
+  "KC3",
+  "KC5",
+  "KC2",
+  "KC1"
+ ],
+ "function": "_check",
+ "student_function": "average_scores",
+ "wrapper": "\ndef _check(scores):\n    r = average_scores([[tuple(x) for x in student] for student in scores])\n    if isinstance(r, list):\n        return [round(x, 2) if isinstance(x, float) else x for x in r]\n    return r\n",
+ "tuples": true,
+ "timeout_seconds": 1,
+ "tests": [
+  {
+   "args": [
+    [
+     [
+      [
+       100,
+       0
+      ],
+      [
+       80,
+       0
+      ],
+      [
+       90,
+       0
+      ]
+     ]
+    ]
+   ],
+   "expected": [
+    90.0
+   ]
+  },
+  {
+   "args": [
+    [
+     [
+      [
+       100,
+       1
+      ],
+      [
+       80,
+       1
+      ],
+      [
+       60,
+       1
+      ]
+     ]
+    ]
+   ],
+   "expected": [
+    72.0
+   ]
+  },
+  {
+   "args": [
+    [
+     [
+      [
+       100,
+       0
+      ],
+      [
+       80,
+       1
+      ],
+      [
+       60,
+       2
+      ],
+      [
+       40,
+       3
+      ]
+     ]
+    ]
+   ],
+   "expected": [
+    59.25
+   ]
+  },
+  {
+   "args": [
+    [
+     [
+      [
+       100,
+       0
+      ],
+      [
+       50,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     [
+      [
+       90,
+       0
+      ],
+      [
+       70,
+       0
+      ],
+      [
+       50,
+       1
+      ],
+      [
+       30,
+       3
+      ]
+     ]
+    ]
+   ],
+   "expected": [
+    48.33,
+    55.0
+   ]
+  },
+  {
+   "args": [
+    [
+     [
+      [
+       100,
+       4
+      ],
+      [
+       50,
+       4
+      ],
+      [
+       75,
+       0
+      ]
+     ]
+    ]
+   ],
+   "expected": [
+    25.0
+   ]
+  },
+  {
+   "args": [
+    [
+     [
+      [
+       100,
+       0
+      ],
+      [
+       100,
+       0
+      ],
+      [
+       100,
+       0
+      ]
+     ],
+     [
+      [
+       10,
+       3
+      ],
+      [
+       20,
+       3
+      ],
+      [
+       30,
+       3
+      ]
+     ]
+    ]
+   ],
+   "expected": [
+    100.0,
+    10.0
+   ]
+  }
+ ],
+ "progfeed": "lab06/average_scores",
+ "source": "ProgFeed lab06/average_scores (CC BY 4.0)"
+}

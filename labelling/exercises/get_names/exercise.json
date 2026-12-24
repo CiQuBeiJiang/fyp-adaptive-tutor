@@ -1,0 +1,101 @@
+{
+ "id": "get_names",
+ "title": "姓名组合",
+ "zh": "写 get_names(first_names, last_names)：用嵌套 for 循环，把每个名和每个姓拼成“名 姓”（中间一个空格），按顺序放进新列表并返回。不要 print。",
+ "kcs": [
+  "KC3",
+  "KC5",
+  "KC6"
+ ],
+ "function": "get_names",
+ "student_function": "get_names",
+ "wrapper": "",
+ "tuples": false,
+ "timeout_seconds": 1,
+ "tests": [
+  {
+   "args": [
+    [
+     "Alice"
+    ],
+    [
+     "Smith"
+    ]
+   ],
+   "expected": [
+    "Alice Smith"
+   ]
+  },
+  {
+   "args": [
+    [
+     "Bob",
+     "Carol"
+    ],
+    [
+     "Jones"
+    ]
+   ],
+   "expected": [
+    "Bob Jones",
+    "Carol Jones"
+   ]
+  },
+  {
+   "args": [
+    [
+     "John"
+    ],
+    [
+     "Doe",
+     "Lee"
+    ]
+   ],
+   "expected": [
+    "John Doe",
+    "John Lee"
+   ]
+  },
+  {
+   "args": [
+    [
+     "Ann",
+     "Ben"
+    ],
+    [
+     "Clark",
+     "Davis"
+    ]
+   ],
+   "expected": [
+    "Ann Clark",
+    "Ann Davis",
+    "Ben Clark",
+    "Ben Davis"
+   ]
+  },
+  {
+   "args": [
+    [
+     "X",
+     "Y",
+     "Z"
+    ],
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "expected": [
+    "X A",
+    "X B",
+    "Y A",
+    "Y B",
+    "Z A",
+    "Z B"
+   ]
+  }
+ ],
+ "progfeed": "lab06/get_names",
+ "source": "ProgFeed lab06/get_names (CC BY 4.0)"
+}
