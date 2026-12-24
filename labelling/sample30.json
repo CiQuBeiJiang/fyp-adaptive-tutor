@@ -1,0 +1,1483 @@
+{
+ "seed": 20261225,
+ "source": "ProgFeed (Heickal & Lan 2026), CC BY 4.0",
+ "items": [
+  {
+   "exercise": "is_prime",
+   "student_id": "student_0203",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-10-15-39-40",
+   "code": "def is_prime(n):\n   i = 2\n   while i <= n**0.5:\n    if n%i == 0:\n        return True\n    else:\n       i+=1\n    return False",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[2]",
+     "expected": "True",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 1,
+     "args": "[3]",
+     "expected": "True",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 2,
+     "args": "[4]",
+     "expected": "False",
+     "got": "True",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 3,
+     "args": "[5]",
+     "expected": "True",
+     "got": "False",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 5,
+     "args": "[97]",
+     "expected": "True",
+     "got": "False",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 6,
+     "args": "[100]",
+     "expected": "False",
+     "got": "True",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 7,
+     "args": "[7919]",
+     "expected": "True",
+     "got": "False",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 8,
+   "status": "partial",
+   "id": "N001"
+  },
+  {
+   "exercise": "is_prime",
+   "student_id": "student_0026",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-10-15-36-20",
+   "code": "def is_prime(n):\n    nsquareroot=int(n**0.5)\n    divisor=2\n    num=''\n    while divisor<=nsquareroot:\n        if n % divisor == 0:\n            num='not prime'\n            break\n        if n % divisor != 0:\n            divisor+=1\n            num='prime'    \n\n    if num == 'not prime':\n        return False\n    if num == 'prime':\n        return True",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[2]",
+     "expected": "True",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 1,
+     "args": "[3]",
+     "expected": "True",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    }
+   ],
+   "tests_total": 8,
+   "status": "partial",
+   "id": "N002"
+  },
+  {
+   "exercise": "is_prime",
+   "student_id": "student_0124",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-10-15-09-02",
+   "code": "def is_prime(n:int) -> bool:\n    isprime = True\n    i = 1\n    while i <= (int(n ** 0.5)+1):\n        if n % i == 0:\n            isprime = False\n            return isprime\n        i += 1\n    return isprime",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[2]",
+     "expected": "True",
+     "got": "False",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 1,
+     "args": "[3]",
+     "expected": "True",
+     "got": "False",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 3,
+     "args": "[5]",
+     "expected": "True",
+     "got": "False",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 5,
+     "args": "[97]",
+     "expected": "True",
+     "got": "False",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 7,
+     "args": "[7919]",
+     "expected": "True",
+     "got": "False",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 8,
+   "status": "partial",
+   "id": "N003"
+  },
+  {
+   "exercise": "is_prime",
+   "student_id": "student_0042",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-10-16-00-32",
+   "code": "def is_prime(n):\n    t = n**0.5\n    b = 2\n    while b<t:\n        if n % b == 0:\n            return False\n        else:\n            b = b+1\n    return True",
+   "failed_tests": [
+    {
+     "index": 2,
+     "args": "[4]",
+     "expected": "False",
+     "got": "True",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 4,
+     "args": "[25]",
+     "expected": "False",
+     "got": "True",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 8,
+   "status": "partial",
+   "id": "N004"
+  },
+  {
+   "exercise": "is_prime",
+   "student_id": "student_0103",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-10-14-39-16",
+   "code": "def is_prime(n):\n    f = 2\n    while f <= int(n ** 0.5):\n        m = n % f\n        f = f + 1\n    return bool(m != 0)",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[2]",
+     "expected": "True",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "UnboundLocalError",
+      "message": "cannot access local variable 'm' where it is not associated with a value",
+      "line": 6
+     }
+    },
+    {
+     "index": 1,
+     "args": "[3]",
+     "expected": "True",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "UnboundLocalError",
+      "message": "cannot access local variable 'm' where it is not associated with a value",
+      "line": 6
+     }
+    }
+   ],
+   "tests_total": 8,
+   "status": "partial",
+   "id": "N005"
+  },
+  {
+   "exercise": "is_zigzag",
+   "student_id": "student_0111",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-10-19-45-34",
+   "code": "def is_zigzag(lis):\n    if len(lis)<3:\n        return True\n    for e in range(lis[1],lis[-2]):\n        i=lis.index(e)-1\n        n=lis.index(e)+1\n        if e>i and e>n:\n            return True\n        else:\n            return False",
+   "failed_tests": [
+    {
+     "index": 3,
+     "args": "[[1, 3, 2]]",
+     "expected": "True",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 6,
+     "args": "[[10, 5, 10, 5, 10]]",
+     "expected": "True",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 8,
+     "args": "[[4, 3, 2, 1]]",
+     "expected": "False",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 9,
+     "args": "[[1, 4, 2, 6, 3, 7]]",
+     "expected": "True",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    }
+   ],
+   "tests_total": 10,
+   "status": "partial",
+   "id": "N006"
+  },
+  {
+   "exercise": "is_zigzag",
+   "student_id": "student_0059",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-10-18-02-41",
+   "code": "def is_zigzag(lis):\n    if len(lis) < 3:\n        return True\n    for i in range(1, len(lis) -1):\n        if not (lis[i] >= lis[i-1] and lis[i] >= lis[i+1] or lis[i] <= lis[i-1] and lis[i] <= lis[i+1]):\n            return False\n    return True",
+   "failed_tests": [
+    {
+     "index": 4,
+     "args": "[[3, 1, 4, 4, 5]]",
+     "expected": "False",
+     "got": "True",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 10,
+   "status": "partial",
+   "id": "N007"
+  },
+  {
+   "exercise": "is_zigzag",
+   "student_id": "student_0002",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-10-21-17-54",
+   "code": "def is_zigzag(numbers):\n    if len(numbers) < 3:\n        return True\n    for i in range(1, len(numbers) - 1):\n        left = numbers[i - 1]\n        middle = numbers[i]\n        right = numbers[i + 1]\n        if not ((middle > left and middle > right) or (middle < left and middle < right)):\n            return False \n        return True",
+   "failed_tests": [
+    {
+     "index": 4,
+     "args": "[[3, 1, 4, 4, 5]]",
+     "expected": "False",
+     "got": "True",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 10,
+   "status": "partial",
+   "id": "N008"
+  },
+  {
+   "exercise": "is_zigzag",
+   "student_id": "student_0163",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-10-19-00-18",
+   "code": "def is_zigzag(l):\n    c=0\n    for n in range (1,len(l)-1):\n\n        if (l[n] > l[n-1] and l[n] > l[n+1]) or (l[n] < l[n-1] and l[n] < l[n+1]):\n            c+=1\n        else:\n            pass\n    if c==len(l)-2 or len(l)==1:\n        return True\n    else:\n        return False",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[[]]",
+     "expected": "True",
+     "got": "False",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 10,
+   "status": "partial",
+   "id": "N009"
+  },
+  {
+   "exercise": "average_scores",
+   "student_id": "student_0045",
+   "lab": "lab06",
+   "submission_timestamp": "2025-10-17-13-37-58",
+   "code": "def average_scores(scores: list):\n    penalties = {\n        0: 1.0,\n        1: 0.9,\n        2: 0.75,\n        3: 0.5,\n    }\n    student_averages = []\n    for student_score in scores:\n        total = 0\n        for raw_grade, lateness in scores:\n            deduction = penalties.get(lateness, 0.0)\n            total+= raw_grade*deduction\n        if student_score:\n            average = total/len(student_score)\n            student_averages.append(average)\n        else:\n            student_averages.append(0)\n    return student_averages",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[[[[100, 0], [80, 0], [90, 0]]]]",
+     "expected": "[90.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "ValueError",
+      "message": "too many values to unpack (expected 2)",
+      "line": 11
+     }
+    },
+    {
+     "index": 1,
+     "args": "[[[[100, 1], [80, 1], [60, 1]]]]",
+     "expected": "[72.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "ValueError",
+      "message": "too many values to unpack (expected 2)",
+      "line": 11
+     }
+    },
+    {
+     "index": 2,
+     "args": "[[[[100, 0], [80, 1], [60, 2], [40, 3]]]]",
+     "expected": "[59.25]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "ValueError",
+      "message": "too many values to unpack (expected 2)",
+      "line": 11
+     }
+    },
+    {
+     "index": 3,
+     "args": "[[[[100, 0], [50, 1], [0, 2]], [[90, 0], [70, 0], [50, 1], [30, 3]]]]",
+     "expected": "[48.33, 55.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "ValueError",
+      "message": "too many values to unpack (expected 2)",
+      "line": 11
+     }
+    },
+    {
+     "index": 4,
+     "args": "[[[[100, 4], [50, 4], [75, 0]]]]",
+     "expected": "[25.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "ValueError",
+      "message": "too many values to unpack (expected 2)",
+      "line": 11
+     }
+    },
+    {
+     "index": 5,
+     "args": "[[[[100, 0], [100, 0], [100, 0]], [[10, 3], [20, 3], [30, 3]]]]",
+     "expected": "[100.0, 10.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "ValueError",
+      "message": "too many values to unpack (expected 2)",
+      "line": 11
+     }
+    }
+   ],
+   "tests_total": 6,
+   "status": "all_failed",
+   "id": "N010"
+  },
+  {
+   "exercise": "average_scores",
+   "student_id": "student_0201",
+   "lab": "lab06",
+   "submission_timestamp": "2025-10-17-21-30-04",
+   "code": "def average_scores(scores):\n    averages = []\n    for student in scores:\n        result = 0\n    for grade, lateness in student:\n        if lateness == 0:\n            result += grade\n        elif lateness == 1:\n            result += grade*0.9\n        elif lateness == 2:\n            result += grade*0.75\n        elif lateness == 3:\n            result += grade*0.5\n        else:\n            result += 0\n    averages.append(result/len(student))\n    return averages",
+   "failed_tests": [
+    {
+     "index": 3,
+     "args": "[[[[100, 0], [50, 1], [0, 2]], [[90, 0], [70, 0], [50, 1], [30, 3]]]]",
+     "expected": "[48.33, 55.0]",
+     "got": "[55.0]",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 5,
+     "args": "[[[[100, 0], [100, 0], [100, 0]], [[10, 3], [20, 3], [30, 3]]]]",
+     "expected": "[100.0, 10.0]",
+     "got": "[10.0]",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 6,
+   "status": "partial",
+   "id": "N011"
+  },
+  {
+   "exercise": "average_scores",
+   "student_id": "student_0029",
+   "lab": "lab06",
+   "submission_timestamp": "2025-10-17-13-28-26",
+   "code": "def average_scores(raw_grade, lateness):\n    total_score = 0\n    for score, lateness in raw_grade:\n        adjusted_score = score - (lateness* 10)\n        if adjusted_score < 0:\n            adjusted_score = 0\n        total_score += adjusted_score\n    average = total_score / len(raw_grade) if raw_grade else 0\n    return average",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[[[[100, 0], [80, 0], [90, 0]]]]",
+     "expected": "[90.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'lateness'",
+      "line": 12
+     }
+    },
+    {
+     "index": 1,
+     "args": "[[[[100, 1], [80, 1], [60, 1]]]]",
+     "expected": "[72.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'lateness'",
+      "line": 12
+     }
+    },
+    {
+     "index": 2,
+     "args": "[[[[100, 0], [80, 1], [60, 2], [40, 3]]]]",
+     "expected": "[59.25]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'lateness'",
+      "line": 12
+     }
+    },
+    {
+     "index": 3,
+     "args": "[[[[100, 0], [50, 1], [0, 2]], [[90, 0], [70, 0], [50, 1], [30, 3]]]]",
+     "expected": "[48.33, 55.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'lateness'",
+      "line": 12
+     }
+    },
+    {
+     "index": 4,
+     "args": "[[[[100, 4], [50, 4], [75, 0]]]]",
+     "expected": "[25.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'lateness'",
+      "line": 12
+     }
+    },
+    {
+     "index": 5,
+     "args": "[[[[100, 0], [100, 0], [100, 0]], [[10, 3], [20, 3], [30, 3]]]]",
+     "expected": "[100.0, 10.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'lateness'",
+      "line": 12
+     }
+    }
+   ],
+   "tests_total": 6,
+   "status": "all_failed",
+   "id": "N012"
+  },
+  {
+   "exercise": "average_scores",
+   "student_id": "student_0014",
+   "lab": "lab06",
+   "submission_timestamp": "2025-10-17-15-01-16",
+   "code": "def average_scores(lst, list):\n    score = []\n    for i in range(lst):\n        average = 0\n        for a in range(lst):\n            average = 0\n    if [i][a][1] == 0:\n        average = [i][a][0] == 0\n    elif [i][a][1] == 1:\n        average = [i][a][0] == 0.9\n    elif [i][a][1] == 2:\n        average = [i][a][0] == 0.75\n    elif [i][a][1] == 3:\n        average = [i][a][0] == 0.5\n\n        score.append(average/len (lst[i]))\n    return score",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[[[[100, 0], [80, 0], [90, 0]]]]",
+     "expected": "[90.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'list'",
+      "line": 20
+     }
+    },
+    {
+     "index": 1,
+     "args": "[[[[100, 1], [80, 1], [60, 1]]]]",
+     "expected": "[72.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'list'",
+      "line": 20
+     }
+    },
+    {
+     "index": 2,
+     "args": "[[[[100, 0], [80, 1], [60, 2], [40, 3]]]]",
+     "expected": "[59.25]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'list'",
+      "line": 20
+     }
+    },
+    {
+     "index": 3,
+     "args": "[[[[100, 0], [50, 1], [0, 2]], [[90, 0], [70, 0], [50, 1], [30, 3]]]]",
+     "expected": "[48.33, 55.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'list'",
+      "line": 20
+     }
+    },
+    {
+     "index": 4,
+     "args": "[[[[100, 4], [50, 4], [75, 0]]]]",
+     "expected": "[25.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'list'",
+      "line": 20
+     }
+    },
+    {
+     "index": 5,
+     "args": "[[[[100, 0], [100, 0], [100, 0]], [[10, 3], [20, 3], [30, 3]]]]",
+     "expected": "[100.0, 10.0]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "average_scores() missing 1 required positional argument: 'list'",
+      "line": 20
+     }
+    }
+   ],
+   "tests_total": 6,
+   "status": "all_failed",
+   "id": "N013"
+  },
+  {
+   "exercise": "get_names",
+   "student_id": "student_0206",
+   "lab": "lab06",
+   "submission_timestamp": "2025-10-17-13-27-32",
+   "code": "def get_names(first_names, last_names):\n    full_names = []\n    for first in first_names:\n        for last in last_names:\n            full_names.append(f\"{first}, {last}\")\n    return full_names",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[['Alice'], ['Smith']]",
+     "expected": "['Alice Smith']",
+     "got": "['Alice, Smith']",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 1,
+     "args": "[['Bob', 'Carol'], ['Jones']]",
+     "expected": "['Bob Jones', 'Carol Jones']",
+     "got": "['Bob, Jones', 'Carol, Jones']",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 2,
+     "args": "[['John'], ['Doe', 'Lee']]",
+     "expected": "['John Doe', 'John Lee']",
+     "got": "['John, Doe', 'John, Lee']",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 3,
+     "args": "[['Ann', 'Ben'], ['Clark', 'Davis']]",
+     "expected": "['Ann Clark', 'Ann Davis', 'Ben Clark', 'Ben Davis']",
+     "got": "['Ann, Clark', 'Ann, Davis', 'Ben, Clark', 'Ben, Davis']",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 4,
+     "args": "[['X', 'Y', 'Z'], ['A', 'B']]",
+     "expected": "['X A', 'X B', 'Y A', 'Y B', 'Z A', 'Z B']",
+     "got": "['X, A', 'X, B', 'Y, A', 'Y, B', 'Z, A', 'Z, B']",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 5,
+   "status": "all_failed",
+   "id": "N014"
+  },
+  {
+   "exercise": "get_names",
+   "student_id": "student_0182",
+   "lab": "lab06",
+   "submission_timestamp": "2025-10-17-18-49-27",
+   "code": "def get_names():\n    first_names = ['Ari', 'Taylor']\n    last_names = ['Levine', 'Lopez', 'Khan', 'Wang']\n    full_names = []\n    for first in first_names:\n        for last in last_names:\n            full_names.append(first + \" \" + last)\n    return full_names",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[['Alice'], ['Smith']]",
+     "expected": "['Alice Smith']",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "get_names() takes 0 positional arguments but 2 were given",
+      "line": null
+     }
+    },
+    {
+     "index": 1,
+     "args": "[['Bob', 'Carol'], ['Jones']]",
+     "expected": "['Bob Jones', 'Carol Jones']",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "get_names() takes 0 positional arguments but 2 were given",
+      "line": null
+     }
+    },
+    {
+     "index": 2,
+     "args": "[['John'], ['Doe', 'Lee']]",
+     "expected": "['John Doe', 'John Lee']",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "get_names() takes 0 positional arguments but 2 were given",
+      "line": null
+     }
+    },
+    {
+     "index": 3,
+     "args": "[['Ann', 'Ben'], ['Clark', 'Davis']]",
+     "expected": "['Ann Clark', 'Ann Davis', 'Ben Clark', 'Ben Davis']",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "get_names() takes 0 positional arguments but 2 were given",
+      "line": null
+     }
+    },
+    {
+     "index": 4,
+     "args": "[['X', 'Y', 'Z'], ['A', 'B']]",
+     "expected": "['X A', 'X B', 'Y A', 'Y B', 'Z A', 'Z B']",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "TypeError",
+      "message": "get_names() takes 0 positional arguments but 2 were given",
+      "line": null
+     }
+    }
+   ],
+   "tests_total": 5,
+   "status": "all_failed",
+   "id": "N015"
+  },
+  {
+   "exercise": "get_names",
+   "student_id": "student_0097",
+   "lab": "lab06",
+   "submission_timestamp": "2025-10-18-03-35-34",
+   "code": "def get_names(string1,string2):\n    full_names = []\n    for i in string1:\n        for j in string2:\n            x = print(f'{i} {j}', end=' ')\n            full_names.append(x)\n    return f'[{full_names}]'",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[['Alice'], ['Smith']]",
+     "expected": "['Alice Smith']",
+     "got": "'[[None]]'",
+     "outcome": "wrong_answer",
+     "printed": "Alice Smith "
+    },
+    {
+     "index": 1,
+     "args": "[['Bob', 'Carol'], ['Jones']]",
+     "expected": "['Bob Jones', 'Carol Jones']",
+     "got": "'[[None, None]]'",
+     "outcome": "wrong_answer",
+     "printed": "Bob Jones Carol Jones "
+    },
+    {
+     "index": 2,
+     "args": "[['John'], ['Doe', 'Lee']]",
+     "expected": "['John Doe', 'John Lee']",
+     "got": "'[[None, None]]'",
+     "outcome": "wrong_answer",
+     "printed": "John Doe John Lee "
+    },
+    {
+     "index": 3,
+     "args": "[['Ann', 'Ben'], ['Clark', 'Davis']]",
+     "expected": "['Ann Clark', 'Ann Davis', 'Ben Clark', 'Ben Davis']",
+     "got": "'[[None, None, None, None]]'",
+     "outcome": "wrong_answer",
+     "printed": "Ann Clark Ann Davis Ben Clark Ben Davis "
+    },
+    {
+     "index": 4,
+     "args": "[['X', 'Y', 'Z'], ['A', 'B']]",
+     "expected": "['X A', 'X B', 'Y A', 'Y B', 'Z A', 'Z B']",
+     "got": "'[[None, None, None, None, None, None]]'",
+     "outcome": "wrong_answer",
+     "printed": "X A X B Y A Y B Z A Z B "
+    }
+   ],
+   "tests_total": 5,
+   "status": "all_failed",
+   "id": "N016"
+  },
+  {
+   "exercise": "get_names",
+   "student_id": "student_0031",
+   "lab": "lab06",
+   "submission_timestamp": "2025-10-18-21-43-09",
+   "code": "def get_names(first_names,last_names):\n    full = []\n    for f in first_names:\n        for l in last_names:\n            full.append(f\"{f}+' ' +{l}\")\n    return full",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[['Alice'], ['Smith']]",
+     "expected": "['Alice Smith']",
+     "got": "[\"Alice+' ' +Smith\"]",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 1,
+     "args": "[['Bob', 'Carol'], ['Jones']]",
+     "expected": "['Bob Jones', 'Carol Jones']",
+     "got": "[\"Bob+' ' +Jones\", \"Carol+' ' +Jones\"]",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 2,
+     "args": "[['John'], ['Doe', 'Lee']]",
+     "expected": "['John Doe', 'John Lee']",
+     "got": "[\"John+' ' +Doe\", \"John+' ' +Lee\"]",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 3,
+     "args": "[['Ann', 'Ben'], ['Clark', 'Davis']]",
+     "expected": "['Ann Clark', 'Ann Davis', 'Ben Clark', 'Ben Davis']",
+     "got": "[\"Ann+' ' +Clark\", \"Ann+' ' +Davis\", \"Ben+' ' +Clark\", \"Ben+' ' +Davis\"]",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 4,
+     "args": "[['X', 'Y', 'Z'], ['A', 'B']]",
+     "expected": "['X A', 'X B', 'Y A', 'Y B', 'Z A', 'Z B']",
+     "got": "[\"X+' ' +A\", \"X+' ' +B\", \"Y+' ' +A\", \"Y+' ' +B\", \"Z+' ' +A\", \"Z+' ' +B\"]",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 5,
+   "status": "all_failed",
+   "id": "N017"
+  },
+  {
+   "exercise": "count_strings",
+   "student_id": "student_0156",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-11-02-54-41",
+   "code": "def count_strings(list,n):\n    count = 0\n    for item in list:\n        if len(item)>=n:\n            count += 1",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[[], 0]",
+     "expected": "0",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 1,
+     "args": "[[], 5]",
+     "expected": "0",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 2,
+     "args": "[['a'], 0]",
+     "expected": "1",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 3,
+     "args": "[['a'], 1]",
+     "expected": "1",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 4,
+     "args": "[['a'], 2]",
+     "expected": "0",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 5,
+     "args": "[['ab', 'c', 'def', 'ghij'], 2]",
+     "expected": "3",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 6,
+     "args": "[['ab', 'c', 'def', 'ghij'], 4]",
+     "expected": "1",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 7,
+     "args": "[['', 'a', 'bb', 'ccc'], 1]",
+     "expected": "3",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    },
+    {
+     "index": 8,
+     "args": "[['xyz', 'pqrs', 't', ''], 3]",
+     "expected": "2",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": false
+    }
+   ],
+   "tests_total": 9,
+   "status": "all_failed",
+   "id": "N018"
+  },
+  {
+   "exercise": "count_strings",
+   "student_id": "student_0049",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-11-01-40-43",
+   "code": "def count_strings(x,n):\n    i = 0\n    count = 0\n    for s in x:\n        if len(x[i]) >= n:\n            count += 1\n        else:\n            i += 1\n    return count",
+   "failed_tests": [
+    {
+     "index": 5,
+     "args": "[['ab', 'c', 'def', 'ghij'], 2]",
+     "expected": "3",
+     "got": "4",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 8,
+     "args": "[['xyz', 'pqrs', 't', ''], 3]",
+     "expected": "2",
+     "got": "4",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 9,
+   "status": "partial",
+   "id": "N019"
+  },
+  {
+   "exercise": "count_strings",
+   "student_id": "student_0100",
+   "lab": "lab05",
+   "submission_timestamp": "2025-10-14-03-12-24",
+   "code": "def count_strings(l:list, n:int):\n    num = 0\n    for char in l:\n        count = len(char)\n        if count >= n:\n            num += 1\n    print(num)",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[[], 0]",
+     "expected": "0",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "0\n"
+    },
+    {
+     "index": 1,
+     "args": "[[], 5]",
+     "expected": "0",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "0\n"
+    },
+    {
+     "index": 2,
+     "args": "[['a'], 0]",
+     "expected": "1",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "1\n"
+    },
+    {
+     "index": 3,
+     "args": "[['a'], 1]",
+     "expected": "1",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "1\n"
+    },
+    {
+     "index": 4,
+     "args": "[['a'], 2]",
+     "expected": "0",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "0\n"
+    },
+    {
+     "index": 5,
+     "args": "[['ab', 'c', 'def', 'ghij'], 2]",
+     "expected": "3",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "3\n"
+    },
+    {
+     "index": 6,
+     "args": "[['ab', 'c', 'def', 'ghij'], 4]",
+     "expected": "1",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "1\n"
+    },
+    {
+     "index": 7,
+     "args": "[['', 'a', 'bb', 'ccc'], 1]",
+     "expected": "3",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "3\n"
+    },
+    {
+     "index": 8,
+     "args": "[['xyz', 'pqrs', 't', ''], 3]",
+     "expected": "2",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "2\n"
+    }
+   ],
+   "tests_total": 9,
+   "status": "all_failed",
+   "id": "N020"
+  },
+  {
+   "exercise": "classify_by_edges",
+   "student_id": "student_0195",
+   "lab": "lab03",
+   "submission_timestamp": "2025-09-26-20-19-17",
+   "code": "def classify_by_edges(a,b,c):\n  max = c\n  #We know c has the highest value, no need to figure out if max = a/b/c\n  if ((a+b)<=max):\n    return \"invalid\"\n  elif (a==b and b==c):\n    return \"equilateral\"\n  elif (a==b or a==c or b==c):\n    return \"isoceles\"\n  else :\n    return \"scalene\"",
+   "failed_tests": [
+    {
+     "index": 1,
+     "args": "[5, 5, 8]",
+     "expected": "'isosceles'",
+     "got": "'isoceles'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 6,
+     "args": "[100, 100, 150]",
+     "expected": "'isosceles'",
+     "got": "'isoceles'",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 9,
+   "status": "partial",
+   "id": "N021"
+  },
+  {
+   "exercise": "classify_by_edges",
+   "student_id": "student_0076",
+   "lab": "lab03",
+   "submission_timestamp": "2025-09-26-15-57-13",
+   "code": "def classify_by_edges(a,b,c):\n  if a+b<=c:\n    print('invalid')\n  elif a==b==c:\n    print('equilateral')\n  elif a==b or b==c or c==a:\n    print('isosceles')\n  else:\n    print('scalene')",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[3, 3, 3]",
+     "expected": "'equilateral'",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "equilateral\n"
+    },
+    {
+     "index": 1,
+     "args": "[5, 5, 8]",
+     "expected": "'isosceles'",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "isosceles\n"
+    },
+    {
+     "index": 2,
+     "args": "[6, 8, 10]",
+     "expected": "'scalene'",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "scalene\n"
+    },
+    {
+     "index": 3,
+     "args": "[2, 3, 4]",
+     "expected": "'scalene'",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "scalene\n"
+    },
+    {
+     "index": 4,
+     "args": "[1, 2, 3]",
+     "expected": "'invalid'",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "invalid\n"
+    },
+    {
+     "index": 5,
+     "args": "[10, 20, 30]",
+     "expected": "'invalid'",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "invalid\n"
+    },
+    {
+     "index": 6,
+     "args": "[100, 100, 150]",
+     "expected": "'isosceles'",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "isosceles\n"
+    },
+    {
+     "index": 7,
+     "args": "[50, 60, 70]",
+     "expected": "'scalene'",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "scalene\n"
+    },
+    {
+     "index": 8,
+     "args": "[200, 200, 200]",
+     "expected": "'equilateral'",
+     "got": "None",
+     "outcome": "returned_none",
+     "printed_expected": true,
+     "printed": "equilateral\n"
+    }
+   ],
+   "tests_total": 9,
+   "status": "all_failed",
+   "id": "N022"
+  },
+  {
+   "exercise": "classify_by_angles",
+   "student_id": "student_0209",
+   "lab": "lab03",
+   "submission_timestamp": "2025-09-26-14-06-37",
+   "code": "def classify_by_angles(a,b,c):\n   a, b, c = sorted([a, b, c])\n   if a + b <= c:\n        return \"invalid\"\n   elif a+b == c**2:\n       return \"right\"\n   elif a+b < c**2:\n       return \"obtuse\"\n   else:\n       return \"acute\"",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[3, 4, 5]",
+     "expected": "'right'",
+     "got": "'obtuse'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 1,
+     "args": "[5, 12, 13]",
+     "expected": "'right'",
+     "got": "'obtuse'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 2,
+     "args": "[3, 3, 4]",
+     "expected": "'acute'",
+     "got": "'obtuse'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 3,
+     "args": "[8, 15, 17]",
+     "expected": "'right'",
+     "got": "'obtuse'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 7,
+     "args": "[50, 60, 70]",
+     "expected": "'acute'",
+     "got": "'obtuse'",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 8,
+   "status": "partial",
+   "id": "N023"
+  },
+  {
+   "exercise": "classify_by_angles",
+   "student_id": "student_0086",
+   "lab": "lab03",
+   "submission_timestamp": "2025-09-26-16-46-13",
+   "code": "def classify_by_angles(a,b,c):\n   a_square = a**2\n   b_square = b**2\n   c_square = c**2\n   if a_square + b_square <= c_square:\n      return('Invalid')\n   elif a_square + b_square == c_square:\n      return('Right')\n   elif a_square + b_square < c_square:\n      return('Obtuse')\n   else:\n      return('Acute')",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[3, 4, 5]",
+     "expected": "'right'",
+     "got": "'invalid'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 1,
+     "args": "[5, 12, 13]",
+     "expected": "'right'",
+     "got": "'invalid'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 3,
+     "args": "[8, 15, 17]",
+     "expected": "'right'",
+     "got": "'invalid'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 4,
+     "args": "[10, 10, 15]",
+     "expected": "'obtuse'",
+     "got": "'invalid'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 5,
+     "args": "[2, 3, 4]",
+     "expected": "'obtuse'",
+     "got": "'invalid'",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 8,
+   "status": "partial",
+   "id": "N024"
+  },
+  {
+   "exercise": "classify_by_angles",
+   "student_id": "student_0069",
+   "lab": "lab03",
+   "submission_timestamp": "2025-09-26-14-40-56",
+   "code": "def classify_by_angles(a,b,c)->str:\n  if a+b <= c:\n    if(c**2) == pow((a+b), 2):\n      return \"right\"\n    elif(c**2) >= pow((a+b), 2):\n      return \"obtuse\"\n    elif (c**2) <= pow((a+b), 2):\n      return \"acute\"\n        \n  else:\n    return \"invaid\"",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[3, 4, 5]",
+     "expected": "'right'",
+     "got": "'invaid'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 1,
+     "args": "[5, 12, 13]",
+     "expected": "'right'",
+     "got": "'invaid'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 2,
+     "args": "[3, 3, 4]",
+     "expected": "'acute'",
+     "got": "'invaid'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 3,
+     "args": "[8, 15, 17]",
+     "expected": "'right'",
+     "got": "'invaid'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 4,
+     "args": "[10, 10, 15]",
+     "expected": "'obtuse'",
+     "got": "'invaid'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 5,
+     "args": "[2, 3, 4]",
+     "expected": "'obtuse'",
+     "got": "'invaid'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 6,
+     "args": "[1, 2, 3]",
+     "expected": "'invalid'",
+     "got": "'right'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 7,
+     "args": "[50, 60, 70]",
+     "expected": "'acute'",
+     "got": "'invaid'",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 8,
+   "status": "all_failed",
+   "id": "N025"
+  },
+  {
+   "exercise": "delete_task",
+   "student_id": "student_0164",
+   "lab": "lab02",
+   "submission_timestamp": "2025-09-19-23-25-42",
+   "code": "def delete_task(list, task):\n  list.remove(task)\n  return f\"Task successfully deleted. {len(list)} task remaining.\"",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[['Homework', 'Buy groceries', '1234567890', 'task_with_underscores', 'MixedCASEtask'], 'Homework']",
+     "expected": "'Task successfully deleted. 4 tasks remaining.'",
+     "got": "'Task successfully deleted. 4 task remaining.'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 1,
+     "args": "[['Homework', 'Buy groceries', '1234567890', 'task_with_underscores', 'MixedCASEtask'], '1234567890']",
+     "expected": "'Task successfully deleted. 4 tasks remaining.'",
+     "got": "'Task successfully deleted. 4 task remaining.'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 2,
+     "args": "[['Homework', 'Buy groceries', '1234567890', 'task_with_underscores', 'MixedCASEtask'], 'MixedCASEtask']",
+     "expected": "'Task successfully deleted. 4 tasks remaining.'",
+     "got": "'Task successfully deleted. 4 task remaining.'",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 3,
+   "status": "all_failed",
+   "id": "N026"
+  },
+  {
+   "exercise": "move_task",
+   "student_id": "student_0083",
+   "lab": "lab02",
+   "submission_timestamp": "2025-09-19-13-32-11",
+   "code": "def move_task(list_object, from_index, to_index):\n  list_object.index(from_index, to_index)\n  T = list_object\n  J = to_index\n  return(f\"Task '{T}' succesfully moved to index {J}\")",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[['Homework', 'Buy groceries', '1234567890', 'task_with_underscores', 'MixedCASEtask'], 0, 4]",
+     "expected": "\"Task 'Homework' successfully moved to index 4\"",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "ValueError",
+      "message": "0 is not in list",
+      "line": 2
+     }
+    },
+    {
+     "index": 1,
+     "args": "[['Homework', 'Buy groceries', '1234567890', 'task_with_underscores', 'MixedCASEtask'], 2, 0]",
+     "expected": "\"Task '1234567890' successfully moved to index 0\"",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "ValueError",
+      "message": "2 is not in list",
+      "line": 2
+     }
+    },
+    {
+     "index": 2,
+     "args": "[['Homework', 'Buy groceries', '1234567890', 'task_with_underscores', 'MixedCASEtask'], 1, 1]",
+     "expected": "\"Task 'Buy groceries' successfully moved to index 1\"",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "ValueError",
+      "message": "1 is not in list",
+      "line": 2
+     }
+    },
+    {
+     "index": 3,
+     "args": "[['Homework', 'Buy groceries', '1234567890', 'task_with_underscores', 'MixedCASEtask'], 3, 1]",
+     "expected": "\"Task 'task_with_underscores' successfully moved to index 1\"",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "ValueError",
+      "message": "3 is not in list",
+      "line": 2
+     }
+    }
+   ],
+   "tests_total": 4,
+   "status": "all_failed",
+   "id": "N027"
+  },
+  {
+   "exercise": "move_task",
+   "student_id": "student_0039",
+   "lab": "lab02",
+   "submission_timestamp": "2025-09-19-14-49-59",
+   "code": "def move_task(x: list, from_index, to_index):\n   y = x.pop(from_index)\n   x.insert(to_index, y)\n   return \"Task\" + \" \" + y + \"successfully moved to index\" + \" \" + str(to_index)",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[['Homework', 'Buy groceries', '1234567890', 'task_with_underscores', 'MixedCASEtask'], 0, 4]",
+     "expected": "\"Task 'Homework' successfully moved to index 4\"",
+     "got": "'Task Homeworksuccessfully moved to index 4'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 1,
+     "args": "[['Homework', 'Buy groceries', '1234567890', 'task_with_underscores', 'MixedCASEtask'], 2, 0]",
+     "expected": "\"Task '1234567890' successfully moved to index 0\"",
+     "got": "'Task 1234567890successfully moved to index 0'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 2,
+     "args": "[['Homework', 'Buy groceries', '1234567890', 'task_with_underscores', 'MixedCASEtask'], 1, 1]",
+     "expected": "\"Task 'Buy groceries' successfully moved to index 1\"",
+     "got": "'Task Buy groceriessuccessfully moved to index 1'",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 3,
+     "args": "[['Homework', 'Buy groceries', '1234567890', 'task_with_underscores', 'MixedCASEtask'], 3, 1]",
+     "expected": "\"Task 'task_with_underscores' successfully moved to index 1\"",
+     "got": "'Task task_with_underscoressuccessfully moved to index 1'",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 4,
+   "status": "all_failed",
+   "id": "N028"
+  },
+  {
+   "exercise": "combine_lists",
+   "student_id": "student_0118",
+   "lab": "pre-lab03",
+   "submission_timestamp": "2025-09-26-03-14-21",
+   "code": "def combine_lists(a, b):\n   \n    a.insert(0, b[0])\n    a.append(b[3])\n    middle_a = len(a) // 2\n    a.pop(middle_a)\n\n    return a",
+   "failed_tests": [
+    {
+     "index": 2,
+     "args": "[[10], [1, 2, 3]]",
+     "expected": "[1, 3]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "IndexError",
+      "message": "list index out of range",
+      "line": 4
+     }
+    },
+    {
+     "index": 3,
+     "args": "[[5, 6, 7], [9, 8]]",
+     "expected": "[9, 5, 7, 8]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "IndexError",
+      "message": "list index out of range",
+      "line": 4
+     }
+    },
+    {
+     "index": 4,
+     "args": "[[42], [99]]",
+     "expected": "[99, 99]",
+     "outcome": "runtime_error",
+     "error": {
+      "type": "IndexError",
+      "message": "list index out of range",
+      "line": 4
+     }
+    }
+   ],
+   "tests_total": 5,
+   "status": "partial",
+   "id": "N029"
+  },
+  {
+   "exercise": "combine_lists",
+   "student_id": "student_0011",
+   "lab": "pre-lab03",
+   "submission_timestamp": "2025-09-25-01-42-58",
+   "code": "def combine_lists(a,b):\n    ab = b[0]\n    a.insert(0, ab)\n    ba = b[-1]\n    a.insert(-1,ba)\n    mid = len(a)//2\n    del a [mid]\n    return a",
+   "failed_tests": [
+    {
+     "index": 0,
+     "args": "[[1, 2, 3], [4, 5, 6, 7]]",
+     "expected": "[4, 1, 3, 7]",
+     "got": "[4, 1, 7, 3]",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 1,
+     "args": "[[1, 2, 3, 4, 5], [4, 5, 6, 7]]",
+     "expected": "[4, 1, 2, 4, 5, 7]",
+     "got": "[4, 1, 2, 4, 7, 5]",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 2,
+     "args": "[[10], [1, 2, 3]]",
+     "expected": "[1, 3]",
+     "got": "[1, 10]",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 3,
+     "args": "[[5, 6, 7], [9, 8]]",
+     "expected": "[9, 5, 7, 8]",
+     "got": "[9, 5, 8, 7]",
+     "outcome": "wrong_answer"
+    },
+    {
+     "index": 4,
+     "args": "[[42], [99]]",
+     "expected": "[99, 99]",
+     "got": "[99, 42]",
+     "outcome": "wrong_answer"
+    }
+   ],
+   "tests_total": 5,
+   "status": "all_failed",
+   "id": "N030"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "is_prime",
+ "title": "判断质数",
+ "zh": "写 is_prime(n)：n 是质数返回 True，否则返回 False。原题要求用 while 循环，从 2 检查到 int(n**0.5)（两头都包含），能整除就直接返回 False；循环结束都没找到因数就返回 True。",
+ "kcs": [
+  "KC4",
+  "KC2",
+  "KC1"
+ ],
+ "function": "is_prime",
+ "student_function": "is_prime",
+ "wrapper": "",
+ "tuples": false,
+ "timeout_seconds": 1,
+ "tests": [
+  {
+   "args": [
+    2
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    3
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    4
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    5
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    25
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    97
+   ],
+   "expected": true
+  },
+  {
+   "args": [
+    100
+   ],
+   "expected": false
+  },
+  {
+   "args": [
+    7919
+   ],
+   "expected": true
+  }
+ ],
+ "progfeed": "lab05/is_prime",
+ "source": "ProgFeed lab05/is_prime (CC BY 4.0)"
+}

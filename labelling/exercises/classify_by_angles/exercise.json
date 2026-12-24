@@ -1,0 +1,82 @@
+{
+ "id": "classify_by_angles",
+ "title": "按角分类三角形",
+ "zh": "写 classify_by_angles(a, b, c)，已知 a<=b<=c。a+b<=c 返回 \"invalid\"；否则比较 c² 和 a²+b²：相等返回 \"right\"，c² 更大返回 \"obtuse\"，c² 更小返回 \"acute\"。大小写不要紧。",
+ "kcs": [
+  "KC2",
+  "KC1"
+ ],
+ "function": "_check",
+ "student_function": "classify_by_angles",
+ "wrapper": "\ndef _check(a, b, c):\n    r = classify_by_angles(a, b, c)\n    return r.lower() if isinstance(r, str) else r\n",
+ "tuples": false,
+ "timeout_seconds": 1,
+ "tests": [
+  {
+   "args": [
+    3,
+    4,
+    5
+   ],
+   "expected": "right"
+  },
+  {
+   "args": [
+    5,
+    12,
+    13
+   ],
+   "expected": "right"
+  },
+  {
+   "args": [
+    3,
+    3,
+    4
+   ],
+   "expected": "acute"
+  },
+  {
+   "args": [
+    8,
+    15,
+    17
+   ],
+   "expected": "right"
+  },
+  {
+   "args": [
+    10,
+    10,
+    15
+   ],
+   "expected": "obtuse"
+  },
+  {
+   "args": [
+    2,
+    3,
+    4
+   ],
+   "expected": "obtuse"
+  },
+  {
+   "args": [
+    1,
+    2,
+    3
+   ],
+   "expected": "invalid"
+  },
+  {
+   "args": [
+    50,
+    60,
+    70
+   ],
+   "expected": "acute"
+  }
+ ],
+ "progfeed": "lab03/classify_by_angles",
+ "source": "ProgFeed lab03/classify_by_angles (CC BY 4.0)"
+}

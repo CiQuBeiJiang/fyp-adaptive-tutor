@@ -1,0 +1,57 @@
+{
+ "id": "delete_task",
+ "title": "待办清单：删除任务",
+ "zh": "写 delete_task(to_do_list, task)：把 task 从列表里真的删掉，然后返回字符串，格式必须一字不差（包括句号）：Task successfully deleted. N tasks remaining.（N 是删除后剩下的任务数）",
+ "kcs": [
+  "KC5",
+  "KC6"
+ ],
+ "function": "_check",
+ "student_function": "delete_task",
+ "wrapper": "\ndef _expected_list(before, t):\n    return [x for x in before if x != t]\n\ndef _check(tasks, *args):\n    before = list(tasks)\n    r = delete_task(tasks, *args)\n    want = _expected_list(before, *args)\n    if r is None or tasks == want:\n        return r\n    return {\"returned\": r, \"list_after\": tasks}\n",
+ "tuples": false,
+ "timeout_seconds": 1,
+ "tests": [
+  {
+   "args": [
+    [
+     "Homework",
+     "Buy groceries",
+     "1234567890",
+     "task_with_underscores",
+     "MixedCASEtask"
+    ],
+    "Homework"
+   ],
+   "expected": "Task successfully deleted. 4 tasks remaining."
+  },
+  {
+   "args": [
+    [
+     "Homework",
+     "Buy groceries",
+     "1234567890",
+     "task_with_underscores",
+     "MixedCASEtask"
+    ],
+    "1234567890"
+   ],
+   "expected": "Task successfully deleted. 4 tasks remaining."
+  },
+  {
+   "args": [
+    [
+     "Homework",
+     "Buy groceries",
+     "1234567890",
+     "task_with_underscores",
+     "MixedCASEtask"
+    ],
+    "MixedCASEtask"
+   ],
+   "expected": "Task successfully deleted. 4 tasks remaining."
+  }
+ ],
+ "progfeed": "lab02/delete_task",
+ "source": "ProgFeed lab02/delete_task (CC BY 4.0)"
+}
