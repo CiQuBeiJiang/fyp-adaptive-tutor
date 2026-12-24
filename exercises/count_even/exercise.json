@@ -1,5 +1,6 @@
 {
   "title": "统计偶数个数",
+  "title_en": "Count even numbers",
   "description": "Write a function count_even(nums) that returns how many even numbers are in the list nums.",
   "function": "count_even",
   "kcs": [

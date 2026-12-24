@@ -1,5 +1,6 @@
 {
   "title": "成绩转等级",
+  "title_en": "Score to grade",
   "description": "Write a function grade(score): return \"A\" for 70 or more, \"B\" for 60-69, \"C\" for 50-59, \"D\" for 40-49 and \"F\" below 40.",
   "function": "grade",
   "kcs": [

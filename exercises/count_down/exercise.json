@@ -1,5 +1,6 @@
 {
   "title": "倒数列表",
+  "title_en": "Count down",
   "description": "Write a function count_down(n) that uses a while loop to return the list [n, n-1, ..., 1]. Return [] when n is 0 or less.",
   "function": "count_down",
   "kcs": [

@@ -1,5 +1,6 @@
 {
   "title": "统计长字符串个数",
+  "title_en": "Count long strings",
   "description": "Write a function count_strings(words, n) that uses a for loop to return how many strings in the list words have at least n characters.",
   "function": "count_strings",
   "kcs": [

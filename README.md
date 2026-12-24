@@ -11,7 +11,18 @@
         → 生成提示（默认离线模板 / 可选 Claude）→ 防泄露检查 → 选下一题 → 保存学生状态
 ```
 
-## 怎么跑
+## 网页界面（推荐演示用）
+
+```bash
+cd ~/Documents/主文件夹/2026项目/FYP/tutor
+python3 webapp.py          # 然后用浏览器打开 http://localhost:8000 ，Ctrl+C 停止
+```
+
+右上角填学生名字（只能用字母、数字、_、-），左边做题，提交后显示每个测试的结果和提示，
+右边是各知识点掌握度（这次提交前后的变化也会标出来）和题目列表（点一下可以换题）。
+记录和命令行版一样存在 `students/<名字>.json`。界面代码在 `webapp.py` 和 `web/index.html`。
+
+## 怎么跑（命令行）
 
 ```bash
 cd ~/Documents/主文件夹/2026项目/FYP/tutor
@@ -40,6 +51,7 @@ python3 grade.py sum_to 答案.py               # 只判题，不更新学生
 | `selector.py` | 选下一题 | 自适应选题 |
 | `tutor.py` | 把上面串起来 + 命令行 | 系统架构图 |
 | `store.py` | 存学生状态 | |
+| `webapp.py` `web/index.html` | 网页界面（本机网站） | 系统实现 / 演示 |
 | `simulate.py` `evaluate.py` | 模拟学生、对照实验、评估指标 | RQ3：离线评估 |
 | `replay.py` | 真实数据重放 | 可选：真实数据评估 |
 

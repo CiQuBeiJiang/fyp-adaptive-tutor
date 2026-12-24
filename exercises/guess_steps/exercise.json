@@ -1,5 +1,6 @@
 {
   "title": "二分猜数次数",
+  "title_en": "Binary search guesses",
   "description": "Write a function guess_steps(target, low, high) that simulates guessing a number between low and high (inclusive). Each guess is (low + high) // 2; if the guess is too small, low becomes guess + 1, if too big, high becomes guess - 1. Use a while loop and return the number of guesses needed, counting the correct guess.",
   "function": "guess_steps",
   "kcs": [

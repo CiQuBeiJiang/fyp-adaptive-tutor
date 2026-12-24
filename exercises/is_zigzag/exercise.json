@@ -1,5 +1,6 @@
 {
   "title": "判断锯齿列表",
+  "title_en": "Zigzag list",
   "description": "Write a function is_zigzag(nums) that returns True if every element except the first and last is either strictly greater than both neighbours or strictly smaller than both neighbours. Lists with fewer than 3 elements return True.",
   "function": "is_zigzag",
   "kcs": [

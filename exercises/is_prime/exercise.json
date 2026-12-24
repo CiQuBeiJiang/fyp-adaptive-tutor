@@ -1,5 +1,6 @@
 {
   "title": "判断质数",
+  "title_en": "Prime number",
   "description": "Write a function is_prime(n) that returns True if n is a prime number (an integer larger than 1 whose only divisors are 1 and itself), and False otherwise. Use a for loop.",
   "function": "is_prime",
   "kcs": [
