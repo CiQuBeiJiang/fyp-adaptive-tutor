@@ -46,7 +46,8 @@ python3 grade.py sum_to 答案.py               # 只判题，不更新学生
 | `grader.py` `harness.py` | 判题：子进程跑测试，超时保护，输出错误类型和知识点证据 | RQ1：代码运行证据 |
 | `bkt.py` | BKT 更新掌握度（参数在 `config.json`） | 学习者模型 |
 | `policy.py` | 选帮助等级：retry / concept / partial_code | RQ2：规则表 |
-| `hints.py` | 生成提示：`TemplateHints`（默认）或 `ClaudeHints` | 提示生成 |
+| `hints.py` | 生成提示：`TemplateHints`（默认）、`DeepSeekHints`、`ClaudeHints` | 提示生成 |
+| `try_llm.py` | 小规模试跑真实 LLM，出人工打分报告和费用估算 | 提示质量评估 |
 | `guardrail.py` | 检查提示有没有泄露标准答案，泄露就换成安全的模板提示 | 防泄露 |
 | `selector.py` | 选下一题 | 自适应选题 |
 | `tutor.py` | 把上面串起来 + 命令行 | 系统架构图 |
@@ -95,16 +96,24 @@ python3 replay.py datasets/progfeed.jsonl --fit       # 拟合 BKT 参数，并�
 
 ProgFeed 题目到知识点的对应（Q-matrix）在 `datasets/progfeed_qmatrix.json`，是人工标的，可以改。
 
-## 以后接 Claude（有经费以后）
+## 用真实 LLM 生成提示（DeepSeek）
 
-```bash
-pip3 install anthropic
-ant auth login            # 或者 export ANTHROPIC_API_KEY=你的key
-TUTOR_HINTS=claude python3 tutor.py submit alice sum_to 答案.py
-```
+默认提示是离线模板。换成 DeepSeek（`deepseek-flash`，OpenAI 兼容接口，只用自带库调用）：
 
-也可以把 `config.json` 里的 `"hint_backend"` 改成 `"claude"`。没装包、没登录或者调用失败时，会自动退回模板提示，不会崩。
-Claude 生成的提示一样要过防泄露检查。
+1. 在 [DeepSeek 开放平台](https://platform.deepseek.com/) 注册、充值几块钱、创建 API key。
+2. 把 key 存到这个文件夹里的 `deepseek_key.txt`（只写 key 一行）。这个文件已经写进 `.gitignore`，不会被提交。
+   也可以用环境变量 `export DEEPSEEK_API_KEY=...`。**别把 key 贴到聊天或代码里。**
+3. 先小规模试跑：`python3 try_llm.py`（3 道题 × 3 份错误代码 × 3 个等级 = 27 条提示），
+   报告在 `llm_trials/<时间>/report.md`，每条提示下面留了人工打分的位置。
+4. 网页里用：`TUTOR_HINTS=deepseek python3 webapp.py`；模拟评估用：`python3 simulate.py --backend deepseek`。
+
+没有 key、网络出错或额度用完时，会自动退回模板提示（提示末尾会注明），系统不会崩。LLM 生成的提示一样要过防泄露检查。
+给 LLM 的提示词在 `hints.py` 的 `build_prompt`，Claude 和 DeepSeek 共用同一份，方便以后比较。
+
+费用（2026-12-24 官方价格，高峰时段翻倍）：一条提示大约 400 个输入 token、150 个输出 token。
+试跑 27 条约 $0.01；全部 24 道题（216 条）约 $0.06；完整模拟评估（每种水平 30 人 × 3 组，约 3,500 条）约 $0.5–1，但要跑一两个小时。
+
+也可以接 Claude：`pip3 install anthropic`，登录后用 `TUTOR_HINTS=claude`。
 
 ## 怎么加自己的题
 
