@@ -2,6 +2,7 @@
 
   git clone --depth 1 https://github.com/umass-ml4ed/progFeed-dataset-public progfeed
   python3 labelling/sample.py progfeed
+  python3 labelling/sample.py progfeed --extra    # 第二批 30 份，写 sample30.json
 
 抽样规则：
 1. 只看原数据里 failed 的提交，而且用我们的判题器重跑也确实没全过
@@ -34,6 +35,10 @@ MAX_LINES = 30
 QUOTA = {"is_prime": 14, "is_zigzag": 12, "average_scores": 14, "get_names": 11, "count_strings": 9,
          "classify_by_edges": 9, "classify_by_angles": 9, "delete_task": 7, "move_task": 8,
          "combine_lists": 7}
+MAX_LINES30 = 20
+QUOTA30 = {"is_prime": 5, "is_zigzag": 4, "average_scores": 4, "get_names": 4, "count_strings": 3,
+           "classify_by_edges": 2, "classify_by_angles": 3, "delete_task": 1, "move_task": 2,
+           "combine_lists": 2}
 
 
 class Rename(ast.NodeTransformer):
@@ -156,7 +161,43 @@ def candidates(root):
     return pool, stats
 
 
+def extra(root):
+    """第二批 30 份（N001-N030）-> sample30.json。不和 sample.json 重复：代码不同，
+    而且同一个学生的同一道题也不再出现。每个学生最多 1 份，代码不超过 20 行。"""
+    with open(os.path.join(HERE, "sample.json"), encoding="utf-8") as f:
+        old = json.load(f)["items"]
+    old_code = {(c["exercise"], fingerprint(c["code"])) for c in old}
+    old_pair = {(c["exercise"], c["student_id"]) for c in old}
+    pool, _ = candidates(root)
+    rng, used, items = random.Random(SEED + 1), set(), []
+    for name in sorted(QUOTA30, key=lambda n: len(pool[n])):
+        rng.shuffle(pool[name])
+        got = 0
+        for c in pool[name]:
+            s = c["student_id"]
+            if (got == QUOTA30[name] or s in used or (name, s) in old_pair
+                    or (name, fingerprint(c["code"])) in old_code
+                    or len(c["code"].splitlines()) > MAX_LINES30):
+                continue
+            items.append(c)
+            used.add(s)
+            got += 1
+        if got < QUOTA30[name]:
+            print("%s 只抽到 %d 份" % (name, got))
+    order = {n: i for i, n in enumerate(QUOTA30)}
+    items.sort(key=lambda c: order[c["exercise"]])
+    for i, c in enumerate(items, 1):
+        c["id"] = "N%03d" % i
+    with open(os.path.join(HERE, "sample30.json"), "w", encoding="utf-8") as f:
+        json.dump({"seed": SEED + 1, "source": "ProgFeed (Heickal & Lan 2026), CC BY 4.0",
+                   "items": items}, f, ensure_ascii=False, indent=1)
+    print("共 %d 份，%d 名学生" % (len(items), len(used)))
+    return 0
+
+
 def main(argv):
+    if len(argv) == 2 and argv[1] == "--extra":
+        return extra(argv[0])
     if len(argv) != 1:
         print(__doc__)
         return 1

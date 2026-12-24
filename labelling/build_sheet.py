@@ -1,6 +1,7 @@
 """把 sample.json 做成人工标注用的 Excel 表格（需要 pip3 install openpyxl）。
 
   python3 labelling/build_sheet.py <输出文件夹>
+  python3 labelling/build_sheet.py <输出文件夹> --extra    # 第二批：找错表_30份.xlsx
 
 生成两份：人工标注表.xlsx（试标 10 + 正式 90）和 复标表_20份.xlsx（隔一周再标，不要提前看）。
 表格里不含系统的判断，也不列题目的候选知识点，避免带偏标注的人。
@@ -108,9 +109,9 @@ def header(ws, r, names):
     ws.row_dimensions[r].height = 24
 
 
-def label_sheet(ws, items, specs):
-    header(ws, 1, [c for c, _ in COLS])
-    for i, (_, width) in enumerate(COLS):
+def label_sheet(ws, items, specs, cols=COLS):
+    header(ws, 1, [c for c, _ in cols])
+    for i, (_, width) in enumerate(cols):
         ws.column_dimensions["ABCDEFG"[i]].width = width
     for r, it in enumerate(items, 2):
         spec = specs[it["exercise"]]
@@ -124,22 +125,23 @@ def label_sheet(ws, items, specs):
         put(ws, r, 2, ask)
         put(ws, r, 3, code, CODE)
         put(ws, r, 4, tests, Font(name="Arial", size=10))
-        for c in (5, 6, 7):
+        for c in range(5, len(cols) + 1):
             put(ws, r, c, None, TEXT, INPUT)
         h = max(n_lines(code, 80) * 13.5, n_lines(ask, 34) * 15.5, n_lines(tests, 50) * 14) + 10
         ws.row_dimensions[r].height = min(409, h)  # 409 是 Excel 的行高上限（抽样时已限制代码不超过 30 行）
     last = len(items) + 1
+    ws.freeze_panes = "B2"
+    ws.page_setup.orientation = "landscape"
+    ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.print_title_rows = "1:1"
+    if cols is not COLS:  # 只写一句话的表，没有下拉菜单
+        return last
     dv = DataValidation(type="list", formula1='"%s"' % ",".join(LABELS), allow_blank=True,
                         showErrorMessage=True, errorTitle="请从菜单里选",
                         error="这一格只能选菜单里的一项；其他想法写在备注里。")
     ws.add_data_validation(dv)
     dv.add("E2:E%d" % last)
-    ws.freeze_panes = "B2"
-    ws.sheet_view.zoomScale = 100
-    ws.page_setup.orientation = "landscape"
-    ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
-    ws.sheet_properties.pageSetUpPr.fitToPage = True
-    ws.print_title_rows = "1:1"
     return last
 
 
@@ -194,17 +196,39 @@ def count(sheet, last):
     return "=COUNTA('%s'!E2:E%d)&\" / %d\"" % (sheet, last, last - 1)
 
 
+def load_specs(items):
+    specs = {}
+    for name in {it["exercise"] for it in items}:
+        with open(os.path.join(HERE, "exercises", name, "exercise.json"), encoding="utf-8") as f:
+            specs[name] = json.load(f)
+    return specs
+
+
+def build30(out):
+    """第二批：只有一列要填，用自己的话写哪里错。归类规则见 MAPPING.md。"""
+    with open(os.path.join(HERE, "sample30.json"), encoding="utf-8") as f:
+        items = json.load(f)["items"]
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "30 份"
+    label_sheet(ws, items, load_specs(items), COLS[:4] + [("哪里错了？（写一句话）", 48)])
+    wb.save(os.path.join(out, "找错表_30份.xlsx"))
+    print("%d 份 -> %s" % (len(items), out))
+    return 0
+
+
 def main(argv):
+    if len(argv) == 2 and argv[1] == "--extra":
+        os.makedirs(argv[0], exist_ok=True)
+        return build30(argv[0])
     if len(argv) != 1:
         print(__doc__)
         return 1
     os.makedirs(argv[0], exist_ok=True)
     with open(os.path.join(HERE, "sample.json"), encoding="utf-8") as f:
         data = json.load(f)
-    items, specs = data["items"], {}
-    for name in {it["exercise"] for it in items}:
-        with open(os.path.join(HERE, "exercises", name, "exercise.json"), encoding="utf-8") as f:
-            specs[name] = json.load(f)
+    items = data["items"]
+    specs = load_specs(items)
     pilot = [it for it in items if it["set"] == "pilot"]
     main_set = [it for it in items if it["set"] == "main"]
     retest = [it for it in items if it["retest"]]

@@ -43,3 +43,8 @@ python3 labelling/build_sheet.py 输出文件夹  # -> 人工标注表.xlsx、�
 选"文字抄写错"和"拿不准"的不进 1–4，单独报告有多少份。"文字抄写错"是判题器现在没有的一类。
 
 题目、测试和学生代码来自 ProgFeed（Heickal & Lan 2026，CC BY 4.0），有改编。
+
+## 第二批：30 份，只写哪里错
+
+`sample.py progfeed --extra` 抽 30 份和上面 100 份不重复的代码（`sample30.json`），`build_sheet.py 输出文件夹 --extra` 做成表。
+Xavier 只用自己的话写哪里错，Claude 按事先定好的 [`MAPPING.md`](MAPPING.md) 归到知识点。报告里要写明这个分工。
