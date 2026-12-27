@@ -1,5 +1,6 @@
 {
   "title": "首字母大写",
+  "title_en": "Capitalise each word",
   "description": "Write a function capitalize_words(s) that returns a new string where the first letter of every word in s is upper case and the rest are lower case. Words are separated by single spaces.",
   "function": "capitalize_words",
   "kcs": [

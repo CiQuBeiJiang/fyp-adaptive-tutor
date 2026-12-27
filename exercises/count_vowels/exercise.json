@@ -1,5 +1,6 @@
 {
   "title": "统计元音个数",
+  "title_en": "Count the vowels",
   "description": "Write a function count_vowels(s) that returns how many vowels (a, e, i, o, u, upper or lower case) are in the string s.",
   "function": "count_vowels",
   "kcs": [

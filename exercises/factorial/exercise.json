@@ -1,5 +1,6 @@
 {
   "title": "阶乘",
+  "title_en": "Factorial",
   "description": "Write a function factorial(n) that uses a for loop to return n! (1 * 2 * ... * n). factorial(0) is 1.",
   "function": "factorial",
   "kcs": [

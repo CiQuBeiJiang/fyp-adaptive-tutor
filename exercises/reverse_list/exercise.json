@@ -1,5 +1,6 @@
 {
   "title": "反转列表",
+  "title_en": "Reverse a list",
   "description": "Write a function reverse_list(nums) that returns a new list with the elements of nums in reverse order. Do not use reversed() or [::-1].",
   "function": "reverse_list",
   "kcs": [

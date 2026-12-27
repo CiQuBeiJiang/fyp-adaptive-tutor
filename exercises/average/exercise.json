@@ -1,5 +1,6 @@
 {
   "title": "求两数平均值",
+  "title_en": "Average of two numbers",
   "description": "Write a function average(a, b) that returns the average of a and b (it may be a decimal).",
   "function": "average",
   "kcs": [

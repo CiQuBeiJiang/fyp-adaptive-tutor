@@ -1,6 +1,7 @@
 """提示生成。两种后端，接口一样: generate(level, spec, result, student_code) -> 文本
 
   TemplateHints  默认，离线模板，不用 API，不花钱
+  DeepSeekHints  调用 DeepSeek（TUTOR_HINTS=deepseek），key 见类里的说明
   ClaudeHints    可选，调用 Claude API（需要 pip install anthropic 并登录 / 设置 ANTHROPIC_API_KEY）
 
 提示是给学生看的，所以用英文写。
@@ -120,57 +121,130 @@ LEVEL_INSTRUCTIONS = {
 }
 
 
-class ClaudeHints:
-    """用 Claude 生成提示。任何失败都会退回模板，不会让系统崩溃。"""
-    name = "claude"
+def build_prompt(level, spec, result, student_code):
+    """给 LLM 的提示词（Claude 和 DeepSeek 共用，方便公平比较）。"""
+    with open(os.path.join(spec["_folder"], "solution.py"), encoding="utf-8") as f:
+        solution = f.read()
+    failed = [t for t in result["tests"] if t["outcome"] != "passed"][:3]
+    return (
+        "You are a tutor for a first-year Python course. Write one short hint for the student.\n\n"
+        "Exercise: %s\n\nStudent code:\n```python\n%s\n```\n\n"
+        "Grader result: status=%s, error types=%s, failing tests=%s\n"
+        "Knowledge components the student got wrong: %s\n\n"
+        "Reference solution (for your understanding only, NEVER show it or any line of it):\n"
+        "```python\n%s\n```\n\nHelp level: %s. %s\nReply with the hint text only."
+        % (spec["description"], student_code, result["status"], result["error_types"],
+           failed, [k for k, v in result["kc_evidence"].items() if v == 0],
+           solution, level, LEVEL_INSTRUCTIONS[level])
+    )
 
-    def __init__(self, model):
-        self.model = model
+
+class LLMHints:
+    """LLM 后端的共同部分：失败就退回模板，并统计调用次数和 token 用量（用来估算费用）。"""
+    name = "llm"
+
+    def __init__(self):
         self.fallback = TemplateHints()
+        self.usage = {"calls": 0, "failures": 0, "input_tokens": 0, "output_tokens": 0}
+
+    def call(self, prompt):
+        raise NotImplementedError
 
     def generate(self, level, spec, result, student_code):
+        if result["status"] in ("syntax_error", "load_error", "missing_function", "timeout", "crashed"):
+            # 这几种情况模板已经说清楚了，不用花钱调 LLM
+            return self.fallback.generate(level, spec, result, student_code)
+        self.usage["calls"] += 1
         try:
-            import anthropic
-        except ImportError:
-            return self.fallback.generate(level, spec, result, student_code) + \
-                "\n[note: `anthropic` package not installed, used template hint]"
-        with open(os.path.join(spec["_folder"], "solution.py"), encoding="utf-8") as f:
-            solution = f.read()
-        failed = [t for t in result["tests"] if t["outcome"] != "passed"][:3]
-        prompt = (
-            "You are a tutor for a first-year Python course. Write one short hint for the student.\n\n"
-            "Exercise: %s\n\nStudent code:\n```python\n%s\n```\n\n"
-            "Grader result: status=%s, error types=%s, failing tests=%s\n"
-            "Knowledge components the student got wrong: %s\n\n"
-            "Reference solution (for your understanding only, NEVER show it or any line of it):\n"
-            "```python\n%s\n```\n\nHelp level: %s. %s\nReply with the hint text only."
-            % (spec["description"], student_code, result["status"], result["error_types"],
-               failed, [k for k, v in result["kc_evidence"].items() if v == 0],
-               solution, level, LEVEL_INSTRUCTIONS[level])
-        )
-        try:
-            client = anthropic.Anthropic()
-            response = client.beta.messages.create(
-                model=self.model,
-                max_tokens=16000,
-                output_config={"effort": "low"},
-                betas=["server-side-fallback-2026-07-01"],
-                fallbacks="default",
-                messages=[{"role": "user", "content": prompt}],
-            )
-            if response.stop_reason == "refusal":
-                raise RuntimeError("model refused")
-            text = "".join(b.text for b in response.content if b.type == "text").strip()
+            text = self.call(build_prompt(level, spec, result, student_code)).strip()
             if not text:
                 raise RuntimeError("empty reply")
             return text
-        except Exception as e:  # 网络、没登录、额度等问题都退回模板
+        except Exception as e:  # 网络、没有 key、额度等问题都退回模板，系统不崩
+            self.usage["failures"] += 1
+            self.last_error = "%s: %s" % (type(e).__name__, str(e)[:200])
             return self.fallback.generate(level, spec, result, student_code) + \
-                "\n[note: Claude call failed (%s), used template hint]" % type(e).__name__
+                "\n[note: %s call failed (%s), used template hint]" % (self.name, type(e).__name__)
+
+
+def read_secret(env_name, filename):
+    """先看环境变量，再看本文件夹里的密钥文件（已在 .gitignore 里，不会被提交）。"""
+    value = os.environ.get(env_name, "").strip()
+    if value:
+        return value
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), filename)
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return f.read().strip()
+    return ""
+
+
+class DeepSeekHints(LLMHints):
+    """用 DeepSeek 生成提示（OpenAI 兼容接口，只用 Python 自带的 urllib，不用装包）。
+
+    API key: 环境变量 DEEPSEEK_API_KEY，或者本文件夹里的 deepseek_key.txt（只写 key 一行）。
+    文档: https://api-docs.deepseek.com/
+    """
+    name = "deepseek"
+    URL = "https://api.deepseek.com/chat/completions"
+
+    def __init__(self, model="deepseek-flash", thinking=False, timeout=60):
+        super().__init__()
+        self.model, self.thinking, self.timeout = model, thinking, timeout
+
+    def call(self, prompt):
+        import json
+        import urllib.request
+        key = read_secret("DEEPSEEK_API_KEY", "deepseek_key.txt")
+        if not key:
+            raise RuntimeError("no DeepSeek API key (set DEEPSEEK_API_KEY or create deepseek_key.txt)")
+        body = {
+            "model": self.model,
+            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": 800,
+            "thinking": {"type": "enabled" if self.thinking else "disabled"},
+        }
+        req = urllib.request.Request(
+            self.URL, data=json.dumps(body).encode("utf-8"), method="POST",
+            headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        usage = data.get("usage") or {}
+        self.usage["input_tokens"] += usage.get("prompt_tokens", 0)
+        self.usage["output_tokens"] += usage.get("completion_tokens", 0)
+        return data["choices"][0]["message"].get("content") or ""
+
+
+class ClaudeHints(LLMHints):
+    """用 Claude 生成提示（需要 pip install anthropic，并登录或设置 ANTHROPIC_API_KEY）。"""
+    name = "claude"
+
+    def __init__(self, model):
+        super().__init__()
+        self.model = model
+
+    def call(self, prompt):
+        import anthropic
+        client = anthropic.Anthropic()
+        response = client.beta.messages.create(
+            model=self.model,
+            max_tokens=16000,
+            output_config={"effort": "low"},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+            messages=[{"role": "user", "content": prompt}],
+        )
+        if response.stop_reason == "refusal":
+            raise RuntimeError("model refused")
+        self.usage["input_tokens"] += response.usage.input_tokens
+        self.usage["output_tokens"] += response.usage.output_tokens
+        return "".join(b.text for b in response.content if b.type == "text")
 
 
 def get_generator(cfg):
     backend = os.environ.get("TUTOR_HINTS", cfg.get("hint_backend", "template"))
+    if backend == "deepseek":
+        return DeepSeekHints(cfg.get("deepseek_model", "deepseek-flash"))
     if backend == "claude":
         return ClaudeHints(cfg.get("claude_model", "claude-opus-5-5"))
     return TemplateHints()

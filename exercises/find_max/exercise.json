@@ -1,5 +1,6 @@
 {
   "title": "列表最大值（不用 max）",
+  "title_en": "Largest item in a list",
   "description": "Write a function find_max(nums) that returns the largest number in the non-empty list nums, without using the built-in max().",
   "function": "find_max",
   "kcs": [

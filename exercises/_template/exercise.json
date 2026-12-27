@@ -1,5 +1,6 @@
 {
   "title": "题目标题",
+  "title_en": "Exercise title shown to students",
   "description": "Exercise text shown to the student (in English).",
   "function": "my_function",
   "kcs": [

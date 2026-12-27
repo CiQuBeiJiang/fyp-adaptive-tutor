@@ -5,3 +5,7 @@ results/
 datasets/*.jsonl
 datasets/*.bkt_fit.json
 progfeed/
+deepseek_key.txt
+*.key
+.env
+llm_trials/

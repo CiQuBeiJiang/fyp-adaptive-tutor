@@ -1,5 +1,6 @@
 {
   "title": "1 到 n 求和",
+  "title_en": "Sum from 1 to n",
   "description": "Write a function sum_to(n) that uses a for loop to return 1 + 2 + ... + n. Return 0 when n is 0.",
   "function": "sum_to",
   "kcs": [

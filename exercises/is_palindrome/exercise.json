@@ -1,5 +1,6 @@
 {
   "title": "判断回文",
+  "title_en": "Palindrome",
   "description": "Write a function is_palindrome(s) that returns True if the string s reads the same forwards and backwards, ignoring upper/lower case.",
   "function": "is_palindrome",
   "kcs": [

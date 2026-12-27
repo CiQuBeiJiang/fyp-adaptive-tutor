@@ -1,5 +1,6 @@
 {
   "title": "第一个超过 n 的 2 的幂",
+  "title_en": "First power of two above n",
   "description": "Write a function first_power_over(n) that uses a while loop to return the smallest power of 2 (1, 2, 4, 8, ...) that is strictly greater than n.",
   "function": "first_power_over",
   "kcs": [

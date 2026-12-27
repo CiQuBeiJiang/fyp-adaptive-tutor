@@ -1,5 +1,6 @@
 {
   "title": "判断闰年",
+  "title_en": "Leap year",
   "description": "Write a function is_leap_year(year) that returns True if year is a leap year: divisible by 4, except years divisible by 100, unless they are also divisible by 400.",
   "function": "is_leap_year",
   "kcs": [

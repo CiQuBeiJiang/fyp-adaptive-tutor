@@ -9,6 +9,9 @@ import os
 import re
 
 STRUCTURE = re.compile(r"^(for|while|if|elif|else)\b")
+# 太普通、不算泄露的行：return True / return 0 / return result / break / pass 之类。
+# 不排除的话，"should return False" 这种正常的反馈也会被误判成泄露。
+TRIVIAL = re.compile(r"^(return|break|continue|pass)(\s+[\w.\"'\[\]{}()-]*)?$")
 
 
 def _norm(s):
@@ -26,6 +29,8 @@ def _key_lines(spec, level):
             if not s or s.startswith("#") or s.startswith("def "):
                 continue
             if level == "partial_code" and STRUCTURE.match(s):
+                continue
+            if TRIVIAL.match(s):
                 continue
             if len(_norm(s)) >= 6:   # 太短的（比如 else:）不算
                 lines.append(_norm(s))

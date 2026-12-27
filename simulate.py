@@ -142,7 +142,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--students", type=int, default=20, help="每种水平多少个学生")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--backend", default="mock_llm", choices=["template", "mock_llm", "claude"])
+    ap.add_argument("--backend", default="mock_llm", choices=["template", "mock_llm", "deepseek", "claude"])
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
@@ -163,6 +163,8 @@ def main():
                     sim = SimStudent(sid, profile, random.Random(seed))
                     if args.backend == "mock_llm":
                         gen = MockLLMHints(random.Random(seed + "-hints"))
+                    elif args.backend == "deepseek":
+                        gen = hints.DeepSeekHints(tutor.CFG.get("deepseek_model", "deepseek-flash"))
                     elif args.backend == "claude":
                         gen = hints.ClaudeHints(tutor.CFG.get("claude_model", "claude-opus-5-5"))
                     else:

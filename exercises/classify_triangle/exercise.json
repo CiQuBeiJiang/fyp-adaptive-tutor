@@ -1,5 +1,6 @@
 {
   "title": "按边长分类三角形",
+  "title_en": "Classify a triangle",
   "description": "Write a function classify_triangle(a, b, c) for three positive side lengths. Return \"equilateral\" if all three sides are equal, \"isosceles\" if exactly two are equal, and \"scalene\" otherwise.",
   "function": "classify_triangle",
   "kcs": [

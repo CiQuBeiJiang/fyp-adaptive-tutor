@@ -1,5 +1,6 @@
 {
   "title": "判断奇偶",
+  "title_en": "Even or odd",
   "description": "Write a function is_even(n) that returns True if the integer n is even and False otherwise.",
   "function": "is_even",
   "kcs": [

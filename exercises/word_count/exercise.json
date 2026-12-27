@@ -1,5 +1,6 @@
 {
   "title": "单词计数",
+  "title_en": "Count words",
   "description": "Write a function word_count(s) that returns the number of words in the string s. Words are separated by one or more spaces.",
   "function": "word_count",
   "kcs": [

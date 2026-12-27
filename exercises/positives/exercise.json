@@ -1,5 +1,6 @@
 {
   "title": "过滤正数",
+  "title_en": "Keep positive numbers",
   "description": "Write a function positives(nums) that returns a new list containing only the positive numbers (greater than 0) in nums, in their original order.",
   "function": "positives",
   "kcs": [
