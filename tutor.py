@@ -74,11 +74,11 @@ def process(student, spec, code, result, generator, options=None):
     hint, guard = None, None
     if level:
         hint = generator.generate(level, spec, result, code)
-        safe, reason = guardrail.check(hint, spec, level)
+        safe, reason = guardrail.check(hint, spec, level, code)
         guard = {"safe": safe, "reason": reason, "backend": generator.name, "replaced": False}
         if not safe and opts["use_guardrail"]:
             hint = hints.TemplateHints().generate(level, spec, result, code)
-            if not guardrail.check(hint, spec, level)[0]:
+            if not guardrail.check(hint, spec, level, code)[0]:
                 hint = hints.TemplateHints().generate("retry", spec, result, code)
             guard["replaced"] = True
 
