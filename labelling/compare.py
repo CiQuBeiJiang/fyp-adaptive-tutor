@@ -1,6 +1,9 @@
 """人工诊断（labels30.csv）和判题器 kc_evidence 的对比，指标见 README“标完以后怎么算”。
 
-  python3 labelling/compare.py          # 写 labelling/results30.csv，并打印指标
+  python3 labelling/compare.py 30 结果.csv     # 第一批 30 份：sample30.json + labels30.csv
+  python3 labelling/compare.py 30b 结果.csv    # 第二批 30 份：sample30b.json + labels30b.csv
+
+results30.csv 是改判题规则之前（2026-12-27）的结果，不要覆盖。
 """
 import csv
 import json
@@ -57,10 +60,14 @@ def show(title, rows):
                  pooled(rows, key), plo, phi))
 
 
-def main():
-    with open(os.path.join(HERE, "sample30.json"), encoding="utf-8") as f:
+def main(argv):
+    if len(argv) != 2:
+        print(__doc__)
+        return 1
+    batch, out = argv
+    with open(os.path.join(HERE, "sample%s.json" % batch), encoding="utf-8") as f:
         items = {c["id"]: c for c in json.load(f)["items"]}
-    with open(os.path.join(HERE, "labels30.csv"), encoding="utf-8-sig") as f:
+    with open(os.path.join(HERE, "labels%s.csv" % batch), encoding="utf-8-sig") as f:
         labels = list(csv.DictReader(f))
     rows = []
     for lab in labels:
@@ -72,7 +79,7 @@ def main():
                      "human": ({lab["main"]} | set(lab["others"].split())) & set(KCS),
                      "grader": {k for k, v in res["kc_evidence"].items() if v == 0},
                      "errors": res["error_types"], "blame_all": ex_kcs, "words": lab["xavier_words"]})
-    with open(os.path.join(HERE, "results30.csv"), "w", encoding="utf-8-sig", newline="") as f:
+    with open(out, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["id", "exercise", "human_main", "human_all", "grader", "hit", "error_types", "xavier_words"])
         for r in rows:
@@ -97,4 +104,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

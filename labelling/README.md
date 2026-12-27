@@ -46,6 +46,6 @@ python3 labelling/build_sheet.py 输出文件夹  # -> 人工标注表.xlsx、�
 
 ## 第二批：30 份，只写哪里错
 
-`sample.py progfeed --extra` 抽 30 份和上面 100 份不重复的代码（`sample30.json`），`build_sheet.py 输出文件夹 --extra` 做成表。
+`sample.py progfeed --extra 30` 抽 30 份和上面 100 份不重复的代码（`sample30.json`），`build_sheet.py 输出文件夹 --extra 30` 做成表。
 Xavier 只用自己的话写哪里错，Claude 按事先定好的 [`MAPPING.md`](MAPPING.md) 归到知识点。报告里要写明这个分工。
 结果见 [`RESULTS30.md`](RESULTS30.md)。

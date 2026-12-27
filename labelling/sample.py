@@ -2,7 +2,8 @@
 
   git clone --depth 1 https://github.com/umass-ml4ed/progFeed-dataset-public progfeed
   python3 labelling/sample.py progfeed
-  python3 labelling/sample.py progfeed --extra    # 第二批 30 份，写 sample30.json
+  python3 labelling/sample.py progfeed --extra 30     # 30 份只写哪里错的，写 sample30.json
+  python3 labelling/sample.py progfeed --extra 30b    # 改判题规则后检验用的 30 份，写 sample30b.json
 
 抽样规则：
 1. 只看原数据里 failed 的提交，而且用我们的判题器重跑也确实没全过
@@ -161,15 +162,23 @@ def candidates(root):
     return pool, stats
 
 
-def extra(root):
-    """第二批 30 份（N001-N030）-> sample30.json。不和 sample.json 重复：代码不同，
+# 批次: (编号字母, 种子, 不能重复的旧样本)
+BATCHES = {"30": ("N", SEED + 1, ["sample.json"]),
+           "30b": ("P", SEED + 2, ["sample.json", "sample30.json"])}
+
+
+def extra(root, batch):
+    """再抽 30 份 -> sample<批次>.json。不和旧样本重复：代码不同，
     而且同一个学生的同一道题也不再出现。每个学生最多 1 份，代码不超过 20 行。"""
-    with open(os.path.join(HERE, "sample.json"), encoding="utf-8") as f:
-        old = json.load(f)["items"]
+    letter, seed, previous = BATCHES[batch]
+    old = []
+    for name in previous:
+        with open(os.path.join(HERE, name), encoding="utf-8") as f:
+            old += json.load(f)["items"]
     old_code = {(c["exercise"], fingerprint(c["code"])) for c in old}
     old_pair = {(c["exercise"], c["student_id"]) for c in old}
     pool, _ = candidates(root)
-    rng, used, items = random.Random(SEED + 1), set(), []
+    rng, used, items = random.Random(seed), set(), []
     for name in sorted(QUOTA30, key=lambda n: len(pool[n])):
         rng.shuffle(pool[name])
         got = 0
@@ -187,17 +196,17 @@ def extra(root):
     order = {n: i for i, n in enumerate(QUOTA30)}
     items.sort(key=lambda c: order[c["exercise"]])
     for i, c in enumerate(items, 1):
-        c["id"] = "N%03d" % i
-    with open(os.path.join(HERE, "sample30.json"), "w", encoding="utf-8") as f:
-        json.dump({"seed": SEED + 1, "source": "ProgFeed (Heickal & Lan 2026), CC BY 4.0",
+        c["id"] = "%s%03d" % (letter, i)
+    with open(os.path.join(HERE, "sample%s.json" % batch), "w", encoding="utf-8") as f:
+        json.dump({"seed": seed, "source": "ProgFeed (Heickal & Lan 2026), CC BY 4.0",
                    "items": items}, f, ensure_ascii=False, indent=1)
     print("共 %d 份，%d 名学生" % (len(items), len(used)))
     return 0
 
 
 def main(argv):
-    if len(argv) == 2 and argv[1] == "--extra":
-        return extra(argv[0])
+    if len(argv) == 3 and argv[1] == "--extra" and argv[2] in BATCHES:
+        return extra(argv[0], argv[2])
     if len(argv) != 1:
         print(__doc__)
         return 1

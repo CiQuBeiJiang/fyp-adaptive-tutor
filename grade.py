@@ -44,6 +44,8 @@ def print_summary(r):
         print(line)
     ev = ", ".join("%s %s=%s" % (k, grader.KC_NAMES.get(k, ""), "对" if v else "错")
                    for k, v in r["kc_evidence"].items())
+    if grader.is_other_error(r):
+        ev = "（无）非知识点错误：思路对，只是文字拼错或标点抄错"
     print("知识点证据: " + (ev or "（无）"))
 
 

@@ -1,7 +1,7 @@
 """把 sample.json 做成人工标注用的 Excel 表格（需要 pip3 install openpyxl）。
 
   python3 labelling/build_sheet.py <输出文件夹>
-  python3 labelling/build_sheet.py <输出文件夹> --extra    # 第二批：找错表_30份.xlsx
+  python3 labelling/build_sheet.py <输出文件夹> --extra 30    # 找错表_30份.xlsx；30b -> 找错表_第二批30份.xlsx
 
 生成两份：人工标注表.xlsx（试标 10 + 正式 90）和 复标表_20份.xlsx（隔一周再标，不要提前看）。
 表格里不含系统的判断，也不列题目的候选知识点，避免带偏标注的人。
@@ -204,23 +204,23 @@ def load_specs(items):
     return specs
 
 
-def build30(out):
-    """第二批：只有一列要填，用自己的话写哪里错。归类规则见 MAPPING.md。"""
-    with open(os.path.join(HERE, "sample30.json"), encoding="utf-8") as f:
+def build30(out, batch):
+    """只有一列要填，用自己的话写哪里错。归类规则见 MAPPING.md。"""
+    with open(os.path.join(HERE, "sample%s.json" % batch), encoding="utf-8") as f:
         items = json.load(f)["items"]
     wb = Workbook()
     ws = wb.active
     ws.title = "30 份"
     label_sheet(ws, items, load_specs(items), COLS[:4] + [("哪里错了？（写一句话）", 48)])
-    wb.save(os.path.join(out, "找错表_30份.xlsx"))
+    wb.save(os.path.join(out, "找错表_30份.xlsx" if batch == "30" else "找错表_第二批30份.xlsx"))
     print("%d 份 -> %s" % (len(items), out))
     return 0
 
 
 def main(argv):
-    if len(argv) == 2 and argv[1] == "--extra":
+    if len(argv) == 3 and argv[1] == "--extra" and argv[2] in ("30", "30b"):
         os.makedirs(argv[0], exist_ok=True)
-        return build30(argv[0])
+        return build30(argv[0], argv[2])
     if len(argv) != 1:
         print(__doc__)
         return 1

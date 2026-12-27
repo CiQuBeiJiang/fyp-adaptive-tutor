@@ -93,6 +93,7 @@ def process(student, spec, code, result, generator, options=None):
         "status": result["status"],
         "error_types": result["error_types"],
         "passed_tests": "%d/%d" % (result["passed"], result["total"]),
+        "diagnosis": (result["diagnosis"] or {}).get("by"),  # 不存具体改法，那会透露答案
         "kc_evidence": result["kc_evidence"],
         "mastery_before": {k: round(before[k], 3) for k in result["kc_evidence"]},
         "mastery_after": {k: round(student["mastery"][k], 3) for k in result["kc_evidence"]},
@@ -137,6 +138,8 @@ def show_record(r):
     for kc in r["kc_evidence"]:
         print("  %s %-14s mastery %.2f -> %.2f" % (kc, grader.KC_NAMES[kc],
                                                     r["mastery_before"][kc], r["mastery_after"][kc]))
+    if r["diagnosis"] == "other":
+        print("  Not a knowledge problem (spelling or punctuation in the output text): mastery unchanged")
     if r["hint"]:
         flag = "" if r["guardrail"]["safe"] else "  (guardrail replaced an unsafe hint)"
         print("Hint [%s]%s:\n  %s" % (r["help_level"], flag, r["hint"].replace("\n", "\n  ")))
