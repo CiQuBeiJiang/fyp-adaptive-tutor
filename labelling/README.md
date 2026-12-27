@@ -49,3 +49,15 @@ python3 labelling/build_sheet.py 输出文件夹  # -> 人工标注表.xlsx、�
 `sample.py progfeed --extra 30` 抽 30 份和上面 100 份不重复的代码（`sample30.json`），`build_sheet.py 输出文件夹 --extra 30` 做成表。
 Xavier 只用自己的话写哪里错，Claude 按事先定好的 [`MAPPING.md`](MAPPING.md) 归到知识点。报告里要写明这个分工。
 结果见 [`RESULTS30.md`](RESULTS30.md)。
+
+## 第三批：检验改过的判题规则（30 份，`sample30b.json`，编号 P001–P030）
+
+2026-12-27 按上面的结果改了判题规则（`grader.py` 的 `diagnose` 和 `repair.py`）：加"其他（非知识点错误）"、
+参数个数和 print 返回值算 KC7、自动试"只改一处能不能改对"。
+
+- 规则已经对着 `sample.json` 的代码和题库里的错误示例调过，也知道 N001–N030 的答案，**所以这些都不能证明改进有效**。
+- P001–P030 和前面都不重复。判题规则在抽样前已提交；Xavier 填完、归类固定之前，不看判题器对它们的判断，也不改判题规则。
+- 归类仍用 `MAPPING.md`，不改。
+- 指标（填写前定好）：命中率、严格准确率、平均怪几个、合并 kappa、每个知识点的 kappa，新旧两版判题器在同样 30 份上比。
+  旧版 = 提交 `34a4aee` 的 `grader.py`。另外报告判题器的"其他"和人工的"文字抄写错"有几份一致。
+- count_strings 没有剩余样本，这一批只有 9 道题。

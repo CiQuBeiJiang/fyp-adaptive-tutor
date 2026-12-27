@@ -40,6 +40,9 @@ MAX_LINES30 = 20
 QUOTA30 = {"is_prime": 5, "is_zigzag": 4, "average_scores": 4, "get_names": 4, "count_strings": 3,
            "classify_by_edges": 2, "classify_by_angles": 3, "delete_task": 1, "move_task": 2,
            "combine_lists": 2}
+# 第二批：count_strings 没有没用过的样本了，名额分给别的题
+QUOTA30B = dict(QUOTA30, is_zigzag=5, average_scores=5, get_names=5)
+del QUOTA30B["count_strings"]
 
 
 class Rename(ast.NodeTransformer):
@@ -162,15 +165,15 @@ def candidates(root):
     return pool, stats
 
 
-# 批次: (编号字母, 种子, 不能重复的旧样本)
-BATCHES = {"30": ("N", SEED + 1, ["sample.json"]),
-           "30b": ("P", SEED + 2, ["sample.json", "sample30.json"])}
+# 批次: (编号字母, 种子, 每题份数, 不能重复的旧样本)
+BATCHES = {"30": ("N", SEED + 1, QUOTA30, ["sample.json"]),
+           "30b": ("P", SEED + 2, QUOTA30B, ["sample.json", "sample30.json"])}
 
 
 def extra(root, batch):
     """再抽 30 份 -> sample<批次>.json。不和旧样本重复：代码不同，
     而且同一个学生的同一道题也不再出现。每个学生最多 1 份，代码不超过 20 行。"""
-    letter, seed, previous = BATCHES[batch]
+    letter, seed, quota, previous = BATCHES[batch]
     old = []
     for name in previous:
         with open(os.path.join(HERE, name), encoding="utf-8") as f:
@@ -179,21 +182,21 @@ def extra(root, batch):
     old_pair = {(c["exercise"], c["student_id"]) for c in old}
     pool, _ = candidates(root)
     rng, used, items = random.Random(seed), set(), []
-    for name in sorted(QUOTA30, key=lambda n: len(pool[n])):
+    for name in sorted(quota, key=lambda n: len(pool[n])):
         rng.shuffle(pool[name])
         got = 0
         for c in pool[name]:
             s = c["student_id"]
-            if (got == QUOTA30[name] or s in used or (name, s) in old_pair
+            if (got == quota[name] or s in used or (name, s) in old_pair
                     or (name, fingerprint(c["code"])) in old_code
                     or len(c["code"].splitlines()) > MAX_LINES30):
                 continue
             items.append(c)
             used.add(s)
             got += 1
-        if got < QUOTA30[name]:
+        if got < quota[name]:
             print("%s 只抽到 %d 份" % (name, got))
-    order = {n: i for i, n in enumerate(QUOTA30)}
+    order = {n: i for i, n in enumerate(quota)}
     items.sort(key=lambda c: order[c["exercise"]])
     for i, c in enumerate(items, 1):
         c["id"] = "%s%03d" % (letter, i)
