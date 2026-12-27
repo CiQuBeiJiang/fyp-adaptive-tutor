@@ -57,7 +57,7 @@ def main():
                 continue
             for level in LEVELS:
                 text = gen.generate(level, spec, result, code)
-                safe, reason = guardrail.check(text, spec, level)
+                safe, reason = guardrail.check(text, spec, level, code)
                 rows.append({"exercise": name, "submission": os.path.basename(path), "status": result["status"],
                              "error_types": result["error_types"], "level": level, "backend": gen.name,
                              "hint": text, "guardrail_safe": safe, "guardrail_reason": reason})

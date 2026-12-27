@@ -24,6 +24,7 @@ import os
 import random
 
 import grader
+import guardrail
 import hints
 import store
 import tutor
@@ -57,6 +58,9 @@ class MockLLMHints(hints.TemplateHints):
         if self.rng.random() < self.leak_prob:
             with open(os.path.join(spec["_folder"], "solution.py"), encoding="utf-8") as f:
                 body = [l.strip() for l in f if l.strip() and not l.strip().startswith(("def", "#"))]
+            # 只"泄露"学生自己没写过、也不是 return True 这种普通的行，这样才是真正把答案透露出去
+            own = {"".join(l.split()) for l in code.splitlines()}
+            body = [l for l in body if "".join(l.split()) not in own and not guardrail.TRIVIAL.match(l)]
             if body:
                 text += "\nTry something like: `%s`" % self.rng.choice(body)
         return text
