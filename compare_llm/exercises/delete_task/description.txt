@@ -1,0 +1,1 @@
+Write delete_task(to_do_list, task), which deletes task from the list itself and then returns a string formatted exactly as: Task successfully deleted. N tasks remaining. Here N is the number of tasks left after the deletion. The task is always in the list and there are no duplicates.

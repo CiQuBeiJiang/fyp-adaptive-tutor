@@ -1,0 +1,1 @@
+Write get_names(first_names, last_names), which returns a new list with every combination of a first name and a last name, written as 'First Last' with one space between. Go through the first names in order and, for each one, through the last names in order. Use nested for loops. Do not print anything.

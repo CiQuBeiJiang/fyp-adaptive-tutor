@@ -1,0 +1,1 @@
+Write classify_by_angles(a, b, c) for positive integers with a <= b <= c. If a + b <= c, return 'invalid'. Otherwise compare c squared with a squared plus b squared: return 'right' if they are equal, 'obtuse' if c squared is greater, and 'acute' if it is smaller. Capitalisation does not matter.

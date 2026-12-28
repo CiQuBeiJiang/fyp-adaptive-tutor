@@ -9,3 +9,4 @@ deepseek_key.txt
 *.key
 .env
 llm_trials/
+compare_llm/out_fake/

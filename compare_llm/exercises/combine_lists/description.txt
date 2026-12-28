@@ -1,0 +1,1 @@
+Write combine_lists(a, b) for two lists of integers. Put the first element of b at the beginning of a, put the last element of b at the end of a, and delete the middle element of a. a always starts with an odd number of elements. Return the resulting list. For example, combine_lists([1, 2, 3], [4, 5, 6, 7]) returns [4, 1, 3, 7].
