@@ -48,8 +48,12 @@ def _first_failure(result):
     return None
 
 
-def _skeleton(spec):
-    """标准答案的骨架: 保留 def / for / while / if 这些结构行，其余语句挖空成 ...。"""
+def _skeleton(spec, version="v1"):
+    """标准答案的骨架: 保留 def / for / while / if 这些结构行，其余语句挖空成 ...。
+
+    v1 把结构行原样保留（例如 `for i in range(1, n + 1):`），错误正好在这一行时等于给了改法；
+    v2 只留关键字，条件和范围也挖空（`for ...:`）。compare_llm 用的是 v1（默认），不要改默认值。
+    """
     path = os.path.join(spec["_folder"], "solution.py")
     if not os.path.exists(path):
         return None
@@ -61,12 +65,22 @@ def _skeleton(spec):
             if not stripped or stripped.startswith("#"):
                 continue
             indent = line[: len(line) - len(line.lstrip())]
-            out.append(line.rstrip() if keep.match(stripped) else indent + "...  # your code")
+            m = keep.match(stripped)
+            if not m:
+                out.append(indent + "...  # your code")
+            elif version == "v1" or stripped.startswith(("def", "else")):
+                out.append(line.rstrip())
+            else:
+                out.append(indent + m.group(1) + " ...:")
     return "\n".join(out)
 
 
 class TemplateHints:
     name = "template"
+
+    def __init__(self, prompt_version="v1"):
+        # 不带参数时是 v1（compare_llm 用）；系统本身经 get_generator 用 config.json 的 hint_prompt
+        self.prompt_version = prompt_version
 
     def generate(self, level, spec, result, student_code):
         if result["status"] == "syntax_error":
@@ -113,7 +127,7 @@ class TemplateHints:
             return " ".join(parts)
 
         # level 2: 再给代码骨架
-        sk = _skeleton(spec)
+        sk = _skeleton(spec, getattr(self, "prompt_version", "v1"))
         if sk:
             parts.append("Here is the structure of one possible solution. Fill in the `...` lines:\n\n" + sk)
         return " ".join(parts[:-1]) + ("\n\n" + parts[-1] if sk else " " + parts[-1])
@@ -180,7 +194,7 @@ class LLMHints:
     name = "llm"
 
     def __init__(self, prompt_version=DEFAULT_PROMPT):
-        self.fallback = TemplateHints()
+        self.fallback = TemplateHints(prompt_version)
         self.prompt_version = prompt_version
         self.usage = {"calls": 0, "failures": 0, "input_tokens": 0, "output_tokens": 0}
 
@@ -286,4 +300,4 @@ def get_generator(cfg):
     if backend == "claude":
         return ClaudeHints(cfg.get("claude_model", "claude-opus-5-5"),
                            prompt_version=cfg.get("hint_prompt", DEFAULT_PROMPT))
-    return TemplateHints()
+    return TemplateHints(cfg.get("hint_prompt", DEFAULT_PROMPT))

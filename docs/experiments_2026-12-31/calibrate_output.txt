@@ -1,0 +1,12 @@
+ProgFeed (all): h1 0.733  h2 0.478  h3 0.505  h4+ 0.363  sd 0.179  pairs 2698
+old SIM       : h1 0.526  h2 0.213  h3 0.139  h4+ 0.136  sd 0.245
+step 1 fit    : h1 0.721  h2 0.542  h3 0.448  h4+ 0.418  sd 0.193   params {'m': 0.8, 'd': 0.1, 'slip': 0.1, 'guess': 0.4, 'learn': 0.05}
+lab05/06 no_feedback real h1 0.821 h2 0.518 h3 0.630 h4+ 0.381 (pairs 330, failed first 59) | learn 0.05 -> sim h2 0.467 h3 0.472 h4+ 0.433
+lab05/06 tc          real h1 0.801 h2 0.517 h3 0.370 h4+ 0.485 (pairs 331, failed first 66) | learn 0.00 -> sim h2 0.471 h3 0.429 h4+ 0.442
+lab05/06 nl          real h1 0.806 h2 0.714 h3 0.688 h4+ 0.800 (pairs 335, failed first 65) | learn 0.60 -> sim h2 0.789 h3 0.671 h4+ 0.727
+  bootstrap no_feedback learn 95% range 0.00 - 0.30
+  bootstrap tc          learn 95% range 0.00 - 0.30
+  bootstrap nl          learn 95% range 0.25 - 0.90
+
+Calibrated SIM: {"profiles": {"novice": 0.7, "intermediate": 0.8, "advanced": 0.9}, "slip": 0.1, "guess": 0.4, "learn": {"retry": 0.05, "concept": 0.6, "partial_code": 0.84, "None": 0.05}}
+Saved to /home/user/fyp-adaptive-tutor/datasets/sim_calibrated.json

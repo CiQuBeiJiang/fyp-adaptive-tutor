@@ -50,7 +50,8 @@ class MockLLMHints(hints.TemplateHints):
     用来在没有 API 的时候测试防泄露检查和泄露率指标。不是真实 LLM 的泄露率！"""
     name = "mock_llm"
 
-    def __init__(self, rng, leak_prob=0.2):
+    def __init__(self, rng, leak_prob=0.2, prompt_version=None):
+        super().__init__(prompt_version or tutor.CFG.get("hint_prompt", hints.DEFAULT_PROMPT))
         self.rng, self.leak_prob = rng, leak_prob
 
     def generate(self, level, spec, result, code):
@@ -94,7 +95,7 @@ class SimStudent:
         self.copy_next = False
 
     def answer(self, entry):
-        need = set(entry["spec"]["kcs"]) | {"KC7"}
+        need = sorted(set(entry["spec"]["kcs"]) | {"KC7"})  # 排序：集合的遍历顺序每次运行可能不同，会让随机数对不上，结果不能复现
         unknown = [kc for kc in need if not self.known[kc]]
         if self.copy_next:
             self.copy_next = False
@@ -109,7 +110,7 @@ class SimStudent:
         return self.rng.choice(matching or entry["bugs"]), "misconception"
 
     def receive(self, level, entry):
-        need = set(entry["spec"]["kcs"]) | {"KC7"}
+        need = sorted(set(entry["spec"]["kcs"]) | {"KC7"})  # 排序：集合的遍历顺序每次运行可能不同，会让随机数对不上，结果不能复现
         for kc in need:
             if not self.known[kc] and self.rng.random() < SIM["learn"][level]:
                 self.known[kc] = True
@@ -172,7 +173,7 @@ def main():
                     elif args.backend == "claude":
                         gen = hints.ClaudeHints(tutor.CFG.get("claude_model", "claude-opus-5-5"))
                     else:
-                        gen = hints.TemplateHints()
+                        gen = hints.TemplateHints(tutor.CFG.get("hint_prompt", hints.DEFAULT_PROMPT))
                     for row in run_episode(sim, condition, bank, gen):
                         log.write(json.dumps(row, ensure_ascii=False) + "\n")
                         if condition == "full":

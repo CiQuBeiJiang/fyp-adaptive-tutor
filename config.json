@@ -12,6 +12,7 @@
   },
   "hint_backend": "template",
   "hint_prompt": "v2",
+  "kc7_credit_on_pass": true,
   "claude_model": "claude-opus-5-5",
   "deepseek_model": "deepseek-flash"
 }

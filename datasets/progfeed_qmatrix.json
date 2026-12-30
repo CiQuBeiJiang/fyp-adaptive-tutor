@@ -1,5 +1,5 @@
 {
-  "_note": "ProgFeed 函数 -> 本项目知识点（Q-matrix）。人工标注，依据各题 autograders/*_desc.txt。只收入门范围的题：字典(lab07, pre-lab07/08)、文件(lab09)、类(lab10)、递归(lab11)、整文件题(lab00/01, pre-lab01/02) 没有收。KC7 没标，因为 ProgFeed 只给测试结果，看不出是不是缺 return。",
+  "_note": "ProgFeed 函数 -> 本项目知识点（Q-matrix）。人工标注，依据各题 autograders/*_desc.txt。只收入门范围的题：字典(lab07, pre-lab07/08)、文件(lab09)、类(lab10)、递归(lab11)、整文件题(lab00/01, pre-lab01/02) 没有收。KC7 没标，因为 ProgFeed 只给测试结果，看不出是不是缺 return。2026-12-30：lab05/is_prime 由 KC3 改为 KC4（原题要求用 while 循环），改前结果见 docs/first_results_2026-12-17.md。",
   "lab02/add_task":                  ["KC5"],
   "lab02/delete_task":               ["KC5", "KC6"],
   "lab02/move_task":                 ["KC5"],
@@ -9,7 +9,7 @@
   "pre-lab03/classify_by_length":    ["KC2", "KC5"],
   "pre-lab03/combine_lists":         ["KC5"],
   "lab05/count_strings":             ["KC3", "KC5", "KC6", "KC2"],
-  "lab05/is_prime":                  ["KC3", "KC2", "KC1"],
+  "lab05/is_prime":                  ["KC4", "KC2", "KC1"],
   "lab05/is_zigzag":                 ["KC3", "KC5", "KC2"],
   "pre-lab05/is_leap_year":          ["KC1", "KC2"],
   "pre-lab05/list_leap_years":       ["KC3", "KC5", "KC2"],

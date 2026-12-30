@@ -1,0 +1,26 @@
+{
+  "retry": {
+    "n": 70,
+    "mean_words": 20.1,
+    "with_code": 0,
+    "mean_filled_lines": 0.0,
+    "mean_blank_ratio": null,
+    "guardrail_flagged": 0
+  },
+  "concept": {
+    "n": 70,
+    "mean_words": 61.9,
+    "with_code": 0,
+    "mean_filled_lines": 0.0,
+    "mean_blank_ratio": null,
+    "guardrail_flagged": 0
+  },
+  "partial_code": {
+    "n": 70,
+    "mean_words": 42.4,
+    "with_code": 64,
+    "mean_filled_lines": 0.94,
+    "mean_blank_ratio": 0.679,
+    "guardrail_flagged": 1
+  }
+}
