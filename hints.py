@@ -48,8 +48,12 @@ def _first_failure(result):
     return None
 
 
-def _skeleton(spec):
-    """标准答案的骨架: 保留 def / for / while / if 这些结构行，其余语句挖空成 ...。"""
+def _skeleton(spec, version="v1"):
+    """标准答案的骨架: 保留 def / for / while / if 这些结构行，其余语句挖空成 ...。
+
+    v1 把结构行原样保留（例如 `for i in range(1, n + 1):`），错误正好在这一行时等于给了改法；
+    v2 只留关键字，条件和范围也挖空（`for ...:`）。compare_llm 用的是 v1（默认），不要改默认值。
+    """
     path = os.path.join(spec["_folder"], "solution.py")
     if not os.path.exists(path):
         return None
@@ -61,12 +65,22 @@ def _skeleton(spec):
             if not stripped or stripped.startswith("#"):
                 continue
             indent = line[: len(line) - len(line.lstrip())]
-            out.append(line.rstrip() if keep.match(stripped) else indent + "...  # your code")
+            m = keep.match(stripped)
+            if not m:
+                out.append(indent + "...  # your code")
+            elif version == "v1" or stripped.startswith(("def", "else")):
+                out.append(line.rstrip())
+            else:
+                out.append(indent + m.group(1) + " ...:")
     return "\n".join(out)
 
 
 class TemplateHints:
     name = "template"
+
+    def __init__(self, prompt_version="v1"):
+        # 不带参数时是 v1（compare_llm 用）；系统本身经 get_generator 用 config.json 的 hint_prompt
+        self.prompt_version = prompt_version
 
     def generate(self, level, spec, result, student_code):
         if result["status"] == "syntax_error":
@@ -113,13 +127,14 @@ class TemplateHints:
             return " ".join(parts)
 
         # level 2: 再给代码骨架
-        sk = _skeleton(spec)
+        sk = _skeleton(spec, getattr(self, "prompt_version", "v1"))
         if sk:
             parts.append("Here is the structure of one possible solution. Fill in the `...` lines:\n\n" + sk)
         return " ".join(parts[:-1]) + ("\n\n" + parts[-1] if sk else " " + parts[-1])
 
 
-LEVEL_INSTRUCTIONS = {
+# v1：2026-12-27 第一次真实试跑用的版本。已冻结：compare_llm（和普通 LLM 的对照实验）用的就是它，不要改。
+LEVEL_INSTRUCTIONS_V1 = {
     "retry": "Only tell the student which test failed and what kind of error it is. "
              "Do not explain how to fix it.",
     "concept": "Explain the programming concept behind the mistake in 2-4 sentences. "
@@ -127,10 +142,34 @@ LEVEL_INSTRUCTIONS = {
     "partial_code": "Give a code skeleton with the control structure only; replace every statement "
                     "that does real work with `...`. Never give a complete working solution.",
 }
+LEVEL_INSTRUCTIONS = LEVEL_INSTRUCTIONS_V1  # 旧名字，compare_llm 在用
+
+# v2（2026-12-30）：按第一次试跑的问题改。retry 有两条说多了（指出了改哪里），
+# partial_code 在学生代码接近正确时骨架几乎就是答案，一条概念提示用了 for-else。
+LEVEL_INSTRUCTIONS_V2 = {
+    "retry": "In one or two short sentences, say which test failed (the input, the expected value and "
+             "what the code gave) or what kind of error happened. Stop there: do not say where the bug is, "
+             "why it happens or how to fix it, and do not mention any line, variable, operator or concept. "
+             "No code.",
+    "concept": "Explain the programming concept behind the mistake in 2-4 sentences, using only basic Python "
+               "that a first-year student has met (no for-else, comprehensions, lambda or library functions). "
+               "Do not point to the exact line or say what to change, and write no code that solves the exercise.",
+    "partial_code": "Give a short code skeleton. Keep only the `def` line and the `for` / `while` / `if` / "
+                    "`elif` / `else` header lines; you may replace a header's condition with `...`. Write every "
+                    "other line as `...` followed by a short comment saying what that line should do. "
+                    "The line or lines that would fix the student's mistake must be `...`. "
+                    "Do not copy expressions from the reference solution, and never give a working solution. "
+                    "Put one sentence before the skeleton naming the failing test.",
+}
+PROMPT_VERSIONS = {"v1": LEVEL_INSTRUCTIONS_V1, "v2": LEVEL_INSTRUCTIONS_V2}
+DEFAULT_PROMPT = "v2"
 
 
-def build_prompt(level, spec, result, student_code):
-    """给 LLM 的提示词（Claude 和 DeepSeek 共用，方便公平比较）。"""
+def build_prompt(level, spec, result, student_code, version="v1"):
+    """给 LLM 的提示词（Claude 和 DeepSeek 共用，方便公平比较）。
+
+    version 默认 v1，这样 compare_llm 直接调用时结果不变；系统本身用 config.json 的 hint_prompt（默认 v2）。
+    """
     with open(os.path.join(spec["_folder"], "solution.py"), encoding="utf-8") as f:
         solution = f.read()
     failed = [t for t in result["tests"] if t["outcome"] != "passed"][:3]
@@ -146,7 +185,7 @@ def build_prompt(level, spec, result, student_code):
         "```python\n%s\n```\n\nHelp level: %s. %s\nReply with the hint text only."
         % (spec["description"], student_code, result["status"], result["error_types"],
            failed, wrong,
-           solution, level, LEVEL_INSTRUCTIONS[level])
+           solution, level, PROMPT_VERSIONS[version][level])
     )
 
 
@@ -154,8 +193,9 @@ class LLMHints:
     """LLM 后端的共同部分：失败就退回模板，并统计调用次数和 token 用量（用来估算费用）。"""
     name = "llm"
 
-    def __init__(self):
-        self.fallback = TemplateHints()
+    def __init__(self, prompt_version=DEFAULT_PROMPT):
+        self.fallback = TemplateHints(prompt_version)
+        self.prompt_version = prompt_version
         self.usage = {"calls": 0, "failures": 0, "input_tokens": 0, "output_tokens": 0}
 
     def call(self, prompt):
@@ -167,7 +207,7 @@ class LLMHints:
             return self.fallback.generate(level, spec, result, student_code)
         self.usage["calls"] += 1
         try:
-            text = self.call(build_prompt(level, spec, result, student_code)).strip()
+            text = self.call(build_prompt(level, spec, result, student_code, self.prompt_version)).strip()
             if not text:
                 raise RuntimeError("empty reply")
             return text
@@ -199,8 +239,8 @@ class DeepSeekHints(LLMHints):
     name = "deepseek"
     URL = "https://api.deepseek.com/chat/completions"
 
-    def __init__(self, model="deepseek-flash", thinking=False, timeout=60):
-        super().__init__()
+    def __init__(self, model="deepseek-flash", thinking=False, timeout=60, prompt_version=DEFAULT_PROMPT):
+        super().__init__(prompt_version)
         self.model, self.thinking, self.timeout = model, thinking, timeout
 
     def call(self, prompt):
@@ -230,8 +270,8 @@ class ClaudeHints(LLMHints):
     """用 Claude 生成提示（需要 pip install anthropic，并登录或设置 ANTHROPIC_API_KEY）。"""
     name = "claude"
 
-    def __init__(self, model):
-        super().__init__()
+    def __init__(self, model, prompt_version=DEFAULT_PROMPT):
+        super().__init__(prompt_version)
         self.model = model
 
     def call(self, prompt):
@@ -255,7 +295,9 @@ class ClaudeHints(LLMHints):
 def get_generator(cfg):
     backend = os.environ.get("TUTOR_HINTS", cfg.get("hint_backend", "template"))
     if backend == "deepseek":
-        return DeepSeekHints(cfg.get("deepseek_model", "deepseek-flash"))
+        return DeepSeekHints(cfg.get("deepseek_model", "deepseek-flash"),
+                             prompt_version=cfg.get("hint_prompt", DEFAULT_PROMPT))
     if backend == "claude":
-        return ClaudeHints(cfg.get("claude_model", "claude-opus-5-5"))
-    return TemplateHints()
+        return ClaudeHints(cfg.get("claude_model", "claude-opus-5-5"),
+                           prompt_version=cfg.get("hint_prompt", DEFAULT_PROMPT))
+    return TemplateHints(cfg.get("hint_prompt", DEFAULT_PROMPT))

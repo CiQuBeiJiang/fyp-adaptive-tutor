@@ -1,0 +1,7 @@
+run                          level            n  words  code  filled  blank  flag
+20261230-231330-v2           retry           70   18.0     0    0.00   None     0
+20261230-231330-v2           concept         70   61.5     0    0.00   None     0
+20261230-231330-v2           partial_code    70   45.7    69    1.27  0.631     3
+20261230-231655-v1           retry           70   20.1     0    0.00   None     0
+20261230-231655-v1           concept         70   61.9     0    0.00   None     0
+20261230-231655-v1           partial_code    70   42.4    64    0.94  0.679     1

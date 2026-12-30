@@ -56,9 +56,14 @@ def process(student, spec, code, result, generator, options=None):
 
     # 2. BKT 更新（对照组也照样记录 BKT，只是不用它做决定）
     before = dict(student["mastery"])
-    student["mastery"] = bkt.update_all(before, result["kc_evidence"], CFG["bkt"])
-    student["attempts"][exercise_id] = student["attempts"].get(exercise_id, 0) + 1
     passed = result["status"] == "all_passed"
+    evidence = dict(result["kc_evidence"])
+    if passed and CFG.get("kc7_credit_on_pass", True) and "KC7" in student["mastery"]:
+        # 全部测试通过 = 函数确实 return 了正确的值，算 KC7 的一次正确证据。
+        # 以前没有这一步，KC7 只会收到错的证据，估计值永远上不去（2026-12-30 改；false 可还原旧行为）。
+        evidence.setdefault("KC7", 1)
+    student["mastery"] = bkt.update_all(before, evidence, CFG["bkt"])
+    student["attempts"][exercise_id] = student["attempts"].get(exercise_id, 0) + 1
     if passed and exercise_id not in student["passed"]:
         student["passed"].append(exercise_id)
     failed_attempts = sum(1 for h in student["history"]
@@ -77,9 +82,10 @@ def process(student, spec, code, result, generator, options=None):
         safe, reason = guardrail.check(hint, spec, level, code)
         guard = {"safe": safe, "reason": reason, "backend": generator.name, "replaced": False}
         if not safe and opts["use_guardrail"]:
-            hint = hints.TemplateHints().generate(level, spec, result, code)
+            template = hints.TemplateHints(CFG.get("hint_prompt", hints.DEFAULT_PROMPT))
+            hint = template.generate(level, spec, result, code)
             if not guardrail.check(hint, spec, level, code)[0]:
-                hint = hints.TemplateHints().generate("retry", spec, result, code)
+                hint = template.generate("retry", spec, result, code)
             guard["replaced"] = True
 
     # 6. 选下一题
@@ -94,9 +100,9 @@ def process(student, spec, code, result, generator, options=None):
         "error_types": result["error_types"],
         "passed_tests": "%d/%d" % (result["passed"], result["total"]),
         "diagnosis": (result["diagnosis"] or {}).get("by"),  # 不存具体改法，那会透露答案
-        "kc_evidence": result["kc_evidence"],
-        "mastery_before": {k: round(before[k], 3) for k in result["kc_evidence"]},
-        "mastery_after": {k: round(student["mastery"][k], 3) for k in result["kc_evidence"]},
+        "kc_evidence": evidence,
+        "mastery_before": {k: round(before[k], 3) for k in evidence},
+        "mastery_after": {k: round(student["mastery"][k], 3) for k in evidence},
         "tests": [{"args": t["args"], "expected": t["expected"], "got": t.get("got"),
                    "outcome": t["outcome"], "error": t.get("error")} for t in result["tests"]],
         "error": result.get("error"),

@@ -46,6 +46,7 @@ def main(argv):
                 "tests_passed": passed,
                 "tests_total": total,
                 "order": r["submission_timestamp"],
+                "arm": r["ai_feedback_type"],   # no_feedback / tc / nl：ProgFeed 随机分的反馈组，calibrate.py 用
             })
             kept += 1
     rows.sort(key=lambda x: (x["student_id"], x["order"], x["exercise_id"]))

@@ -56,6 +56,8 @@ python3 grade.py sum_to 答案.py               # 只判题，不更新学生
 | `webapp.py` `web/index.html` | 网页界面（本机网站） | 系统实现 / 演示 |
 | `simulate.py` `evaluate.py` | 模拟学生、对照实验、评估指标 | RQ3：离线评估 |
 | `replay.py` | 真实数据重放 | 可选：真实数据评估 |
+| `calibrate.py` | 用 ProgFeed 真实作答序列校准模拟学生参数 | 模拟学生是否可信 |
+| `experiments.py` | 多种子模拟、KC7 修正前后、校准前后、参数敏感性分析 | RQ3：结果稳不稳 |
 
 ## 几条规则（都可以改，改完写进方法论）
 
@@ -105,6 +107,12 @@ python3 replay.py datasets/progfeed.jsonl --fit       # 拟合 BKT 参数，并�
 
 ProgFeed 题目到知识点的对应（Q-matrix）在 `datasets/progfeed_qmatrix.json`，是人工标的，可以改。
 
+```bash
+python3 calibrate.py datasets/progfeed.jsonl          # 校准模拟学生 -> datasets/sim_calibrated.json
+python3 experiments.py all                            # KC7 修正、校准前后、敏感性分析 -> results/experiments/
+```
+结果和解读见 `docs/results_2026-12-31.md`。
+
 ## 用真实 LLM 生成提示（DeepSeek）
 
 默认提示是离线模板。换成 DeepSeek（`deepseek-flash`，OpenAI 兼容接口，只用自带库调用）：
@@ -118,6 +126,8 @@ ProgFeed 题目到知识点的对应（Q-matrix）在 `datasets/progfeed_qmatrix
 
 没有 key、网络出错或额度用完时，会自动退回模板提示（提示末尾会注明），系统不会崩。LLM 生成的提示一样要过防泄露检查。
 给 LLM 的提示词在 `hints.py` 的 `build_prompt`，Claude 和 DeepSeek 共用同一份，方便以后比较。
+提示词有两版：`v1`（第一次试跑，`compare_llm` 对照实验冻结用的就是它）和 `v2`（2026-12-30，默认，`config.json` 的 `hint_prompt`）。
+`python3 try_llm.py --all --prompt v1` 可以跑旧版，`python3 try_llm.py --summary llm_trials/A llm_trials/B` 对比自动指标。
 
 费用（2026-12-24 官方价格，高峰时段翻倍）：一条提示大约 400 个输入 token、150 个输出 token。
 试跑 27 条约 $0.01；全部 24 道题（216 条）约 $0.06；完整模拟评估（每种水平 30 人 × 3 组，约 3,500 条）约 $0.5–1，但要跑一两个小时。
