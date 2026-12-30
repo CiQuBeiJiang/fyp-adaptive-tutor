@@ -1,0 +1,31 @@
+﻿id,exercise,human_main,human_all,grader,hit,error_types,xavier_words
+N001,is_prime,KC4,KC4,KC1 KC2 KC4,1,returned_none wrong_answer,缩进错了，return应该在while循环外面，并且对错犯了
+N002,is_prime,KC2,KC2,KC1 KC2 KC4,1,returned_none,"（为啥这里要整个num多此一举）当n = 2,3的时候，循环不运行，返回为空"
+N003,is_prime,KC1,KC1,KC1 KC2 KC4,1,wrong_answer,i = 1，配合if n % 1 == 0，所有都会返回False
+N004,is_prime,KC4,KC4,KC1 KC2 KC4,1,wrong_answer,b <= t，否则平方数在这里不进循环
+N005,is_prime,KC1,KC1,KC1,1,runtime_error,"当n = 2, 3 时m未定义。并且不符合题意，他只记录最后一次的结果"
+N006,is_zigzag,KC2,KC2 KC3 KC5,KC2 KC3 KC5,1,returned_none,这什么垃圾代码：1. 只考虑波峰，没考虑波谷； 2. 下标相互比较是在做什么；3. range怎么把lst里面的值拿出来用了
+N007,is_zigzag,KC2,KC2,KC2 KC3 KC5,1,wrong_answer,1. 不允许相等
+N008,is_zigzag,KC3,KC3,KC2 KC3 KC5,1,wrong_answer,return跑到循环里去了
+N009,is_zigzag,KC2,KC2,KC2 KC3 KC5,1,wrong_answer,没有对于空列表的情况进行讨论
+N010,average_scores,KC3,KC3,KC3,1,runtime_error,内层循环应该遍历student_score
+N011,average_scores,KC3,KC3,KC1 KC2 KC3 KC5,1,wrong_answer,append缩进错了，应该和for同级，否则只会算最后一个人的
+N012,average_scores,KC7,KC3 KC7,KC1 KC2 KC3 KC5,0,runtime_error,传入的是list，不是两个餐素，而且没有分别计算平均分
+N013,average_scores,KC3,KC1 KC3,KC1 KC2 KC3 KC5,1,runtime_error,"lst:list,range不能传列表；并且这是在算什么，缩进也错了，if在循环外面了，成绩计算方式也错了。"
+N014,get_names,文字抄写错,,KC3 KC5 KC6,,wrong_answer,多了个逗号
+N015,get_names,KC7,KC7,KC3 KC5 KC6,0,runtime_error,函数没有接收参数，并且姓名列表写死了。
+N016,get_names,KC7,KC7,KC3 KC5 KC6,0,wrong_answer,x还能赋值print语句？
+N017,get_names,KC6,KC6,KC3 KC5 KC6,1,wrong_answer,拼接用的+和“也放进去了
+N018,count_strings,KC7,KC7,KC7,1,returned_none,没有return
+N019,count_strings,KC3,KC3,KC2 KC3 KC5 KC6,1,wrong_answer,I += 1缩进错了
+N020,count_strings,KC7,KC7,KC7,1,returned_none,use return rather than print
+N021,classify_by_edges,文字抄写错,,KC2,,wrong_answer,拼写错了
+N022,classify_by_edges,KC7,KC7,KC7,1,returned_none,use return rather than print
+N023,classify_by_angles,KC1,KC1,KC1 KC2,1,wrong_answer,忘记平方了
+N024,classify_by_angles,KC1,KC1,KC1 KC2,1,wrong_answer,公式错了，为啥要平方判断三角形是否成立
+N025,classify_by_angles,KC1,KC1 KC2,KC1 KC2,1,wrong_answer,拼写错误，两数的平方和写成了两数和的平方，合法条件写反了
+N026,delete_task,文字抄写错,,KC5 KC6,,wrong_answer,拼写错误
+N027,move_task,KC5,KC1 KC5,KC5 KC6,1,runtime_error,index用来查找元素，移动应该用pop and insert，而且T时任务内容，successfully拼写还错了
+N028,move_task,KC6,KC6,KC5 KC6,1,wrong_answer,任务名称缺少‘，后面还少了空格
+N029,combine_lists,KC5,KC5,KC5,1,runtime_error,下标写死了
+N030,combine_lists,KC5,KC5,KC5,1,wrong_answer,应该用append而不是insert

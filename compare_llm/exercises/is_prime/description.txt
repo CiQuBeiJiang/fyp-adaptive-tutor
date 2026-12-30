@@ -1,0 +1,1 @@
+Write is_prime(n), which returns True if the integer n is prime and False otherwise. Use a while loop to check every integer from 2 to int(n**0.5), both ends included. If n is divisible by one of them, return False straight away. If the loop ends without finding a divisor, return True.

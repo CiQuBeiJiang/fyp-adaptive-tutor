@@ -1,0 +1,1 @@
+Write is_zigzag(nums), which returns True if the list of integers follows a zigzag pattern and False otherwise. Every element except the first and the last must be strictly greater than both its neighbours or strictly smaller than both. A list with fewer than 3 elements returns True. Use a for loop, and do not modify the list.

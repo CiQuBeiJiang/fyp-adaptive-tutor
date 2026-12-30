@@ -1,0 +1,1 @@
+Write average_scores(data). Each inner list holds one student's assignments, and each assignment is a tuple (grade, lateness). Lateness 0, 1, 2 and 3 earns 100%, 90%, 75% and 50% of the grade, and lateness 4 or more earns 0. Return a list with each student's average grade after the penalties. Do not print anything.

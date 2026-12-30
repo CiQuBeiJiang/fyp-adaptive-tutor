@@ -1,0 +1,112 @@
+{
+ "id": "combine_lists",
+ "title": "合并列表",
+ "zh": "写 combine_lists(a, b)：去掉 a 最中间的元素（a 的长度一定是奇数），再把 b 的第一个元素放到最前面、b 的最后一个元素放到最后面，返回得到的列表。例如 [1,2,3] 和 [4,5,6,7] 得到 [4,1,3,7]。",
+ "kcs": [
+  "KC5"
+ ],
+ "function": "combine_lists",
+ "student_function": "combine_lists",
+ "wrapper": "",
+ "tuples": false,
+ "timeout_seconds": 1,
+ "tests": [
+  {
+   "args": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ]
+   ],
+   "expected": [
+    4,
+    1,
+    3,
+    7
+   ]
+  },
+  {
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ]
+   ],
+   "expected": [
+    4,
+    1,
+    2,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "args": [
+    [
+     10
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "expected": [
+    1,
+    3
+   ]
+  },
+  {
+   "args": [
+    [
+     5,
+     6,
+     7
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "expected": [
+    9,
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "args": [
+    [
+     42
+    ],
+    [
+     99
+    ]
+   ],
+   "expected": [
+    99,
+    99
+   ]
+  }
+ ],
+ "progfeed": "pre-lab03/combine_lists",
+ "source": "ProgFeed pre-lab03/combine_lists (CC BY 4.0)"
+}

@@ -1,0 +1,1 @@
+Write classify_by_edges(a, b, c) for positive integers with a <= b <= c. If a + b <= c, return 'invalid'. Otherwise return 'equilateral' if all three edges are equal, 'isosceles' if exactly two are equal, and 'scalene' if all are different. Capitalisation does not matter.

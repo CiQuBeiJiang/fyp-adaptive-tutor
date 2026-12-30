@@ -1,0 +1,89 @@
+{
+ "id": "classify_by_edges",
+ "title": "按边长分类三角形",
+ "zh": "写 classify_by_edges(a, b, c)，已知 a<=b<=c。先查能不能组成三角形：a+b<=c 返回 \"invalid\"；三边相等返回 \"equilateral\"；只有两边相等返回 \"isosceles\"；都不等返回 \"scalene\"。大小写不要紧。",
+ "kcs": [
+  "KC2"
+ ],
+ "function": "_check",
+ "student_function": "classify_by_edges",
+ "wrapper": "\ndef _check(a, b, c):\n    r = classify_by_edges(a, b, c)\n    return r.lower() if isinstance(r, str) else r\n",
+ "tuples": false,
+ "timeout_seconds": 1,
+ "tests": [
+  {
+   "args": [
+    3,
+    3,
+    3
+   ],
+   "expected": "equilateral"
+  },
+  {
+   "args": [
+    5,
+    5,
+    8
+   ],
+   "expected": "isosceles"
+  },
+  {
+   "args": [
+    6,
+    8,
+    10
+   ],
+   "expected": "scalene"
+  },
+  {
+   "args": [
+    2,
+    3,
+    4
+   ],
+   "expected": "scalene"
+  },
+  {
+   "args": [
+    1,
+    2,
+    3
+   ],
+   "expected": "invalid"
+  },
+  {
+   "args": [
+    10,
+    20,
+    30
+   ],
+   "expected": "invalid"
+  },
+  {
+   "args": [
+    100,
+    100,
+    150
+   ],
+   "expected": "isosceles"
+  },
+  {
+   "args": [
+    50,
+    60,
+    70
+   ],
+   "expected": "scalene"
+  },
+  {
+   "args": [
+    200,
+    200,
+    200
+   ],
+   "expected": "equilateral"
+  }
+ ],
+ "progfeed": "lab03/classify_by_edges",
+ "source": "ProgFeed lab03/classify_by_edges (CC BY 4.0)"
+}

@@ -9,11 +9,13 @@ import json
 import math
 import signal
 import sys
+import time
 import traceback
 from contextlib import redirect_stdout
 
 MARK = "@@GRADER_RESULT@@"
 STUDENT_FILE = "student.py"
+VARIANT_TIMEOUT = 0.1  # 试修改版时每个测试的时限（秒）
 MAX_PRINT = 2000  # 最多保留学生 print 的字符数
 
 
@@ -69,6 +71,35 @@ def emit(result):
     sys.__stdout__.flush()
 
 
+def passed_tests(src, spec):
+    """一个修改版能过哪些测试（下标）。超时就不再往下试。"""
+    ns, ok = {"__name__": "student"}, []
+    try:
+        with redirect_stdout(CappedWriter()):
+            run_with_limit(VARIANT_TIMEOUT, exec, compile(src, STUDENT_FILE, "exec"), ns)
+            for i, test in enumerate(spec["tests"]):
+                try:
+                    got = run_with_limit(VARIANT_TIMEOUT, ns[spec["function"]], *copy.deepcopy(test.get("args", [])))
+                    if same(got, test["expected"]):
+                        ok.append(i)
+                except (Exception, SystemExit):
+                    pass
+    except (Timeout, Exception, SystemExit):
+        pass
+    return ok
+
+
+def try_variants(spec):
+    """依次试 spec["variants"] 里的修改版（见 repair.py），返回每个能过哪些测试。"""
+    stop = time.monotonic() + spec["budget_seconds"]
+    passed = []
+    for src in spec["variants"]:
+        if time.monotonic() > stop:
+            break
+        passed.append(passed_tests(src, spec))
+    emit({"stage": "variants", "passed": passed})
+
+
 def main():
     sub_path, spec_path = sys.argv[1], sys.argv[2]
     with open(sub_path, encoding="utf-8") as f:
@@ -76,6 +107,10 @@ def main():
     with open(spec_path, encoding="utf-8") as f:
         spec = json.load(f)
     limit = float(spec.get("timeout_seconds", 1))
+
+    if "variants" in spec:
+        try_variants(spec)
+        return
 
     # 1. 能不能解析？
     try:

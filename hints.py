@@ -9,6 +9,8 @@
 import os
 import re
 
+import grader
+
 KC_CONCEPTS = {
     "KC1": "Check your arithmetic: `/` always gives a float, `//` rounds down to an int, "
            "and `*` and `/` are done before `+` and `-` unless you add brackets. "
@@ -34,6 +36,9 @@ ERROR_HINTS = {
     "wrong_answer": "Your function returned a value, but not the expected one.",
     "runtime_error": "Your code crashed while running.",
 }
+
+OTHER_HINT = ("The logic of your code looks fine. Compare the text you return with the text the exercise "
+              "asks for, letter by letter: check the spelling and the punctuation.")
 
 
 def _first_failure(result):
@@ -92,6 +97,9 @@ class TemplateHints:
                          % (spec["function"], t["args"][1:-1], t["expected"], t.get("got")))
             if t["outcome"] == "returned_none":
                 parts.append(ERROR_HINTS["returned_none"])
+        if grader.is_other_error(result):
+            parts.append(OTHER_HINT)
+            return " ".join(parts)
         if level == "retry":
             parts.append("Have another look at that case and try again.")
             return " ".join(parts)
@@ -126,6 +134,9 @@ def build_prompt(level, spec, result, student_code):
     with open(os.path.join(spec["_folder"], "solution.py"), encoding="utf-8") as f:
         solution = f.read()
     failed = [t for t in result["tests"] if t["outcome"] != "passed"][:3]
+    wrong = [k for k, v in result["kc_evidence"].items() if v == 0]
+    if grader.is_other_error(result):
+        wrong = "none (the logic is right; only the spelling or punctuation of the output text is wrong)"
     return (
         "You are a tutor for a first-year Python course. Write one short hint for the student.\n\n"
         "Exercise: %s\n\nStudent code:\n```python\n%s\n```\n\n"
@@ -134,7 +145,7 @@ def build_prompt(level, spec, result, student_code):
         "Reference solution (for your understanding only, NEVER show it or any line of it):\n"
         "```python\n%s\n```\n\nHelp level: %s. %s\nReply with the hint text only."
         % (spec["description"], student_code, result["status"], result["error_types"],
-           failed, [k for k, v in result["kc_evidence"].items() if v == 0],
+           failed, wrong,
            solution, level, LEVEL_INSTRUCTIONS[level])
     )
 

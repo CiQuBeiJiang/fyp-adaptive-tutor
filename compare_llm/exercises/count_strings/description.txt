@@ -1,0 +1,1 @@
+Write count_strings(words, n), which returns how many strings in the list words have at least n characters. Use a for loop. Do not print anything.
